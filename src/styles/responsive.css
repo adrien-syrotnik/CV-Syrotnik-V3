@@ -35,7 +35,6 @@
   .sec-title{margin-bottom:36px}
   .top{padding-top:34px}
   .logotype{flex-direction:column;gap:.28em;letter-spacing:.24em;font-size:1.5rem}
-  .ik{padding-left:.24em}
   .logotype .w2{margin-left:0}
   .hero{grid-template-columns:1fr;gap:30px;padding-top:34px;text-align:center}
   .portrait{width:min(210px,62%);margin-inline:auto}

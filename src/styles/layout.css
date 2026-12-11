@@ -45,14 +45,13 @@ section{position:relative}
 .logotype{display:inline-flex;align-items:center;font-size:clamp(1.25rem,2.6vw,2rem);font-weight:300;letter-spacing:.3em;text-transform:uppercase;color:var(--fg);transform-style:preserve-3d;transform:rotateX(var(--ry,0deg)) rotateY(var(--rx,0deg));transition:transform .25s ease-out}
 .logotype .w2{margin-left:.42em}
 .logotype .w1{display:inline-flex;align-items:center}
-/* IK stands on a block of colour, as on the old site: no frame, no outline */
-.ik{position:relative;display:inline-block;margin-left:-.12em;padding:.14em 0 .14em .3em;line-height:1.1;font-weight:600;color:#04201c;background:linear-gradient(135deg,var(--accent-light),var(--accent));border-radius:3px;box-shadow:0 10px 30px var(--accent-40);transform:translateZ(22px)}
-html[data-theme="light"] .ik{color:#fff}
+/* IK is plain text; the wireframe cube turns behind it */
+.ik{position:relative;display:inline-block;line-height:1.1;transform:translateZ(22px)}
 /* the wireframe cube of J2 turns around the IK block */
-.ikbox{position:relative;display:inline-grid;place-items:center;width:2.1em;height:2.1em;margin:0 -.1em 0 -.18em;transform-style:preserve-3d}
+.ikbox{position:relative;display:inline-block;transform-style:preserve-3d}
 .ikbox .ik{margin-left:0}
 .logotype .w1,.logotype .w1 > span{transform-style:preserve-3d}
-.cube{position:absolute;inset:0;transform-style:preserve-3d;animation:cube-spin 22s linear infinite;pointer-events:none}
+.cube{position:absolute;left:50%;top:50%;width:2.1em;height:2.1em;margin:-1.05em 0 0 calc(-1.05em - .15em);transform-style:preserve-3d;animation:cube-spin 22s linear infinite;pointer-events:none}
 .cube i{position:absolute;inset:0;border:1px solid var(--accent);opacity:.75}
 .cube i:nth-child(1){transform:translateZ(1.05em)}
 .cube i:nth-child(2){transform:rotateY(180deg) translateZ(1.05em)}
