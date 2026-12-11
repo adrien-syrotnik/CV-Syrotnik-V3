@@ -19,9 +19,6 @@ image:
   bg: "#0b1424"
 loop: "/media/tanks/loop.mp4"
 video: true
-play:
-  kind: "tanks"
-  src: "/demos/tanks/"
 shots:
   - image: "/media/tanks/full.webp"
     video: "/media/tanks/video.mp4"

@@ -1,7 +1,7 @@
 # J6 mockup data (source of truth since 11/12/2026). Media paths are relative to public/.
 title: { fr: "Site CV : v1, v2, v3", en: "CV website: v1, v2, v3" }
 summary: { fr: "Cinq ans de CV en ligne : du HTML simple à Astro, et ce que chaque version m'a appris.", en: "Five years of online CV: from plain HTML to Astro, and what each version taught me." }
-description: { fr: "Trois versions, trois piles techniques. La v1 date de mes débuts dans le web, la v2 était une application Angular, la v3 (ce site) est statique, bilingue et sans bibliothèque côté navigateur.", en: "Three versions, three tech stacks. v1 dates from my first steps in the web, v2 was an Angular application, v3 (this site) is static, bilingual and has no client-side framework." }
+description: { fr: "Trois versions, trois piles techniques. La v1 date de mes débuts dans le web, la v2 était une application Angular, la v3 (ce site) est statique, bilingue et sans framework côté navigateur.", en: "Three versions, three tech stacks. v1 dates from my first steps in the web, v2 was an Angular application, v3 (this site) is static, bilingual and has no client-side framework." }
 family: "soft"
 order: 17
 kind: "personal"
@@ -11,7 +11,7 @@ ongoing: true
 role: { fr: "Conception et développement", en: "Design and development" }
 stack: ["Astro", "TypeScript", "Angular", "HTML", "CSS", "Docker"]
 links:
-  repo: "https://github.com/adrien-syrotnik/CV-Syrotnik-V2"
+  repo: "https://github.com/adrien-syrotnik/CV-Syrotnik-V3"
 image:
   src: "/media/cv-versions/card.webp"
   small: "/media/cv-versions/card-sm.webp"
