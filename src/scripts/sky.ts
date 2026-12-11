@@ -18,6 +18,10 @@ export function initSky(openProject: (slug: string, from: Element) => void): voi
   let wanted = true;
   let skyOn = false;
   let visible = true;
+  // nothing is drawn before the sky comes near the window: no layout read and no style write at page load
+  let near = !('IntersectionObserver' in window);
+  // until then the logos are hidden: all stacked in the middle, they would cover one another
+  sky.classList.toggle('wait', !near);
   let grp = 'all';
   let hoverN: N | null = null;
   let lockN: N | null = null;
@@ -56,7 +60,8 @@ export function initSky(openProject: (slug: string, from: Element) => void): voi
 
   // projection by hand, so the lines of the canvas follow the logos exactly
   function draw() {
-    if (!skyOn) return;
+    if (!skyOn || !near) return;
+    sky!.classList.remove('wait');
     const w = sky!.clientWidth;
     const h = sky!.clientHeight;
     if (!w || !h) return;
@@ -214,11 +219,22 @@ export function initSky(openProject: (slug: string, from: Element) => void): voi
     e.preventDefault();
     openProject(a.dataset.open!, a);
   });
-  if ('IntersectionObserver' in window)
+  if ('IntersectionObserver' in window) {
     new IntersectionObserver((es) => {
       visible = es[es.length - 1].isIntersecting;
       kick();
     }).observe(sky);
+    const nearIO = new IntersectionObserver(
+      (es) => {
+        if (!es.some((e) => e.isIntersecting)) return;
+        nearIO.disconnect();
+        near = true;
+        draw();
+      },
+      { rootMargin: '100% 0px' },
+    );
+    nearIO.observe(sky);
+  }
   window.addEventListener('resize', sync);
   on((e) => {
     if (e === 'theme') draw();

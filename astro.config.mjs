@@ -29,6 +29,6 @@ export default defineConfig({
     build: { assetsInlineLimit: 0 },
   },
   integrations: [
-    sitemap({ i18n: { defaultLocale: 'fr', locales: { fr: 'fr-FR', en: 'en-US' } } }),
+    sitemap({ filter: (page) => !page.includes('/c3/'), i18n: { defaultLocale: 'fr', locales: { fr: 'fr-FR', en: 'en-US' } } }),
   ],
 });

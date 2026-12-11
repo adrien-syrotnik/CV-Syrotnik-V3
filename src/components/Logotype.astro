@@ -4,7 +4,8 @@ interface Props { href: string }
 const { href } = Astro.props;
 ---
 <header class="top">
-  <a class="logotype" href={href} aria-label="Syrotnik Adrien" data-tilt="6">
+  <a class="logotype" href={href} data-tilt="6">
+    <span class="sr-only">Syrotnik Adrien</span>
     <span class="w1" aria-hidden="true"><span>Syrotn</span><span class="ikbox"><span class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="ik">ik</span></span></span><span class="w2" aria-hidden="true">&Lambda;drien</span>
   </a>
 </header>

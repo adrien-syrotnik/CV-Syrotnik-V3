@@ -30,7 +30,8 @@ Règles pour `public/dl/` :
 
 ## nginx (`docker/`)
 
-- `nginx.conf` : cache long pour `/_astro/` (un an, immuable), une semaine pour `/media/` et `/dl/`, un jour pour `/cv/`, `/og/` et `/demos/`.
+- `nginx.conf` : cache long pour `/_astro/` (un an, immuable), une semaine pour `/dl/`, un jour pour `/cv/`, `/og/` et `/demos/`.
+- `/media/` : le build ajoute à chaque URL de média une empreinte de son contenu (`?v=1a2b3c4d`, dans `src/content.config.ts`). Une URL versionnée est gardée un an (immuable) ; un fichier modifié change d'URL au build suivant. Sans `?v=`, une semaine.
 - `/dl/` : types MIME explicites (`.wasm` en `application/wasm`, `.data` en `application/octet-stream`), compression gzip du wasm et des données, zips en pièce jointe avec un débit plafonné après 10 Mo.
 - `security-headers.conf` : CSP stricte des pages (`script-src 'self'`, aucun script en ligne, `frame-src 'self'` pour les démos).
 - `game-headers.conf` : CSP des démos et jeux (`/demos/`, `/dl/`) : scripts en ligne, WebAssembly et `blob:` permis, affichage en cadre par le site seulement.

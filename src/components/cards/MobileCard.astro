@@ -4,10 +4,12 @@ import Badge from './Badge.astro';
 import { kicker, type Project } from '../../lib/projects';
 import { projectUrl } from '../../i18n/routes';
 import type { Locale } from '../../i18n/ui';
+import { mediaSize } from '../../lib/media-size';
 
 interface Props { project: Project; locale: Locale }
 const { project: p, locale } = Astro.props;
 const d = p.data;
+const size = await mediaSize(d.image.small ?? d.image.src);
 ---
 <a class="pc mc" href={projectUrl(p.id, locale)} data-slug={p.id}>
   <span class={'mc-media' + (d.image.fit === 'contain' ? ' contain' : '')} style={'--bg:' + d.image.bg}>
@@ -18,8 +20,8 @@ const d = p.data;
       alt={d.image.alt[locale]}
       loading="lazy"
       draggable="false"
-      width="640"
-      height="400"
+      width={size.width}
+      height={size.height}
     />
     {d.loop && <video class="pc-vid" muted loop playsinline preload="none" aria-hidden="true" data-src={d.loop}></video>}
     <span class="mc-year">{d.year}</span>

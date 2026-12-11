@@ -1,4 +1,5 @@
-import { existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { cwd } from 'node:process';
 import { defineCollection } from 'astro:content';
@@ -20,6 +21,23 @@ const publicFile = z
   .refine((p) => existsSync(resolve(cwd(), 'public' + decodeURI(p.endsWith('/') ? p + 'index.html' : p))), {
     message: 'file not found in public/',
   });
+/**
+ * Media files keep their name, so the URL carries a hash of the content (/media/x.webp?v=1a2b3c4d):
+ * nginx caches a versioned URL for a year, and a changed file gets a new URL at the next build.
+ */
+const versions = new Map<string, string>();
+function versioned(p: string): string {
+  if (!p.startsWith('/media/')) return p;
+  let v = versions.get(p);
+  const path = resolve(cwd(), 'public' + decodeURI(p));
+  if (!v && existsSync(path)) {
+    v = createHash('sha1').update(readFileSync(path)).digest('hex').slice(0, 8);
+    versions.set(p, v);
+  }
+  return v ? p + '?v=' + v : p;
+}
+/** A file of public/media/, its URL versioned (see above). Only for paths used as URLs, never read from disk. */
+const mediaFile = publicFile.transform(versioned);
 /** Downloads and WebGL games, in public/dl/ (see DEPLOIEMENT.md). */
 const dlFile = publicFile.refine((p) => p.startsWith('/dl/'), { message: 'must start with /dl/' });
 
@@ -54,13 +72,13 @@ const projects = defineCollection({
         })
         .default({}),
       image: z.object({
-        src: publicFile, // 1280 px
-        small: publicFile.optional(), // 640 px
+        src: mediaFile, // 1280 px
+        small: mediaFile.optional(), // 640 px
         alt: l10n,
         fit: z.enum(['cover', 'contain']).default('cover'),
         bg: z.string().regex(/^#[0-9a-f]{6}$/i),
       }),
-      loop: publicFile.optional(), // short muted loop for the cards
+      loop: mediaFile.optional(), // short muted loop for the cards
       placeholderData: z.boolean().default(false), // screens rebuilt with fake data
       video: z.boolean(), // the shots include real footage
       play: z
@@ -73,10 +91,10 @@ const projects = defineCollection({
       shots: z
         .array(
           z.object({
-            image: publicFile,
-            video: publicFile.optional(),
-            poster: publicFile.optional(),
-            thumb: publicFile,
+            image: mediaFile,
+            video: mediaFile.optional(),
+            poster: mediaFile.optional(),
+            thumb: mediaFile,
             alt: l10n,
             portrait: z.boolean().default(false),
           }),
@@ -88,7 +106,7 @@ const projects = defineCollection({
             name: z.string(),
             period: z.string(),
             stack: z.array(z.string()),
-            image: publicFile,
+            image: mediaFile,
             alt: l10n,
             note: l10n,
             link: z.url().optional(),

@@ -1,20 +1,28 @@
 ---
 // The projects: four intro cards (one per family), then the corridor (desktop, three.js) or the list.
-// Everything is in the HTML: the desktop list, the phone bands, and the corridor cards in a <template>.
+// Everything is in the HTML: the desktop list and the phone bands. The corridor cards (desktop) are fetched
+// with the corridor from /c3/<locale>/ (pages/c3/[locale].astro).
 // The scripts only add behaviour; without them every card is a plain link to its project page.
 import ProjectCard from '../cards/ProjectCard.astro';
 import MobileCard from '../cards/MobileCard.astro';
-import Card3D from '../cards/Card3D.astro';
 import { FAMILIES, inFamily, leadOf, type Project } from '../../lib/projects';
 import { projectUrl } from '../../i18n/routes';
 import type { Locale } from '../../i18n/ui';
 import { useT } from '../../i18n/utils';
 import type { CorridorData } from '../../scripts/types';
+import { mediaSize } from '../../lib/media-size';
 
 interface Props { locale: Locale; projects: Project[] }
 const { locale, projects } = Astro.props;
 const t = useT(locale);
-const fams = FAMILIES.map((F, fi) => ({ F, fi, items: inFamily(projects, F.id) }));
+const fams = await Promise.all(
+  FAMILIES.map(async (F, fi) => {
+    const items = inFamily(projects, F.id);
+    const lead = leadOf(F, items);
+    const leadImg = lead.data.image.small ?? lead.data.image.src;
+    return { F, fi, items, lead, leadImg, leadSize: await mediaSize(leadImg) };
+  }),
+);
 const count = (n: number) => n + ' ' + t(n > 1 ? 'projects' : 'project');
 
 /** Year dividers of the desktop list. */
@@ -41,16 +49,15 @@ const data: CorridorData = {
   labels: { list: t('view.list'), g3d: t('view.3d') },
 };
 ---
-<section class="projects" id="projets">
+<section class="projects" id="projets" data-c3={'/c3/' + locale + '/'}>
   <div class="pintro lt" id="pintro">
     <h2 class="sec-title">{t('section.projects')}</h2>
     <div class="pi-grid" id="pi-grid">
-      {fams.map(({ F, fi, items }) => {
-        const p = leadOf(F, items);
+      {fams.map(({ F, fi, items, lead: p, leadImg, leadSize }) => {
         return (
           <a class={'pi fam-' + F.id} href={'#zone-' + (fi + 1)} data-zone={fi}>
             <span class="pi-media" style={'--bg:' + p.data.image.bg}>
-              <img src={p.data.image.small ?? p.data.image.src} alt="" loading="lazy" draggable="false" width="640" height="400" />
+              <img src={leadImg} alt="" loading="lazy" draggable="false" width={leadSize.width} height={leadSize.height} />
               {p.data.loop && <video muted loop playsinline preload="none" aria-hidden="true" data-src={p.data.loop}></video>}
             </span>
             <span class="pi-body"><small>{F.n}</small><b>{F.title[locale]}</b><em><i>{items.length}</i> {t('projects')}</em></span>
@@ -93,6 +100,5 @@ const data: CorridorData = {
       </div>
     </div>
   </div>
-  <template id="c3-tpl">{projects.map((p) => <Card3D project={p} locale={locale} />)}</template>
   <script type="application/json" id="cv-data" set:html={JSON.stringify(data)} />
 </section>

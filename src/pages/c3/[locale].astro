@@ -1,0 +1,15 @@
+---
+// The cards of the 3D corridor, out of the home page: only a desktop that opens the corridor fetches them
+// (home.ts), so a phone never downloads nor parses them. Not a page to index.
+import Card3D from '../../components/cards/Card3D.astro';
+import { getAllProjects } from '../../lib/projects';
+import type { Locale } from '../../i18n/ui';
+
+export function getStaticPaths() {
+  return [{ params: { locale: 'fr' } }, { params: { locale: 'en' } }];
+}
+const locale = Astro.params.locale as Locale;
+const projects = await getAllProjects();
+---
+<meta name="robots" content="noindex" />
+<template id="c3-tpl">{projects.map((p) => <Card3D project={p} locale={locale} />)}</template>

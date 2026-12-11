@@ -15,6 +15,7 @@ html.sky-ok .sk-bar .sk-mode{display:inline-flex}
 html.sky-on .sky{display:block}
 .sky canvas{position:absolute;inset:0;width:100%;height:100%}
 .sn{position:absolute;left:50%;top:50%;display:flex;flex-direction:column;align-items:center;gap:7px;width:120px;margin:-23px 0 0 -60px;transform-origin:50% 23px;color:var(--muted);will-change:transform,opacity;transition:color .2s}
+.sky.wait .sn{visibility:hidden}
 .sn i{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:color-mix(in oklab,var(--card) 88%,transparent);border:1px solid var(--line-strong);color:var(--fg);transition:border-color .25s,box-shadow .25s,color .25s,background .25s}
 .sn svg{width:23px;height:23px;fill:currentColor}
 .sn svg.ln{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}

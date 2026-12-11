@@ -193,12 +193,22 @@ function webglOK() {
     return false;
   }
 }
+/** The corridor cards, rendered by the server in their own file (/c3/<locale>/), put in the page once. */
+async function cardsTemplate(): Promise<void> {
+  const host = byId('projets');
+  if (byId('c3-tpl') || !host?.dataset.c3) return;
+  const res = await fetch(host.dataset.c3);
+  if (!res.ok) return;
+  const tpl = new DOMParser().parseFromString(await res.text(), 'text/html').getElementById('c3-tpl');
+  if (tpl) host.append(doc.importNode(tpl, true));
+}
 let booting = false;
 async function boot() {
   if (corridor || booting || MOB.matches || !webglOK()) return;
   booting = true;
   try {
-    const { initCorridor } = await import('./corridor');
+    // the script and the cards come in parallel; without the cards the list stays (initCorridor returns null)
+    const [{ initCorridor }] = await Promise.all([import('./corridor'), cardsTemplate().catch(() => {})]);
     corridor = initCorridor({ data, openProject });
   } finally {
     booting = false;

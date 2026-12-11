@@ -120,6 +120,9 @@ html.g3d .plist{display:none}
 .c3.R:hover .flip,.c3.R:focus-within .flip{transform:translateZ(38px) rotateY(-163deg)}
 .back{position:absolute;inset:0;transform:rotateY(180deg);display:flex;flex-direction:column;gap:13px;padding:22px 24px 22px;border-radius:16px;border:1px solid var(--fam);color:var(--fg);cursor:pointer;text-align:left;
   background:linear-gradient(155deg,rgb(var(--fam-rgb) / .2),transparent 46%),var(--card);box-shadow:0 0 0 1px rgb(var(--fam-rgb) / .25),0 0 44px rgb(var(--fam-rgb) / .3),0 24px 60px rgb(2 6 16 / .55)}
+/* the back is out of reach until its card turns: its buttons are neither click targets nor tab stops before */
+.c3 .back{visibility:hidden;transition:visibility 0s .3s}
+.c3:hover .back,.c3:focus-within .back{visibility:visible;transition-delay:0s}
 .fam-jeux .back{border-radius:7px}
 .fam-autres .back{border-style:dashed}
 .bk-top{display:flex;align-items:center;gap:9px;font-size:.76rem;color:var(--fam-l)}

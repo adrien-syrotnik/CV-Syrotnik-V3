@@ -4,8 +4,11 @@
  *   - fewer layers and noise octaves per layer (quality presets), capped frame rate (30, 24 or 20 fps)
  *   - paused off screen, in a hidden tab, when the GL context is lost, and on demand (pause/resume)
  *   - one still frame with prefers-reduced-motion; CSS gradient fallback without WebGL
+ *   - a software renderer (no GPU: SwiftShader, llvmpipe...) gets a still picture of the aurora instead of the
+ *     shader, and a GPU too slow for the animation stops it on its last frame
  * Ported from maquettes-v5/shared/aurora.js.
  */
+import stillUrl from '../assets/aurora-still.webp?url';
 
 export type AuroraQuality = 'high' | 'medium' | 'low';
 export interface AuroraOptions {
@@ -121,6 +124,34 @@ function compile(gl: WebGLRenderingContext, type: number, src: string): WebGLSha
   return s;
 }
 
+/** WebGL drawn by the CPU: the shader would cost the main thread about 100 ms a frame. */
+function softwareRenderer(): boolean {
+  try {
+    const c = document.createElement('canvas');
+    const g = c.getContext('webgl');
+    if (!g) return false;
+    // Firefox and Safari give a real (sanitised) renderer name; Chrome gives it only through the extension
+    let name = String(g.getParameter(g.RENDERER) ?? '');
+    if (/^webkit webgl$/i.test(name)) {
+      const ext = g.getExtension('WEBGL_debug_renderer_info');
+      if (ext) name = String(g.getParameter(ext.UNMASKED_RENDERER_WEBGL) ?? '');
+    }
+    g.getExtension('WEBGL_lose_context')?.loseContext();
+    return /swiftshader|llvmpipe|softpipe|software|basic render/i.test(name);
+  } catch {
+    return false;
+  }
+}
+
+/** The aurora as a still picture (rendered once from this shader, seed 0.42, time 21), faded in like the canvas. */
+function still(canvas: HTMLCanvasElement): Aurora {
+  canvas.style.background = 'url(' + stillUrl + ') center / cover no-repeat';
+  const img = new Image();
+  img.onload = img.onerror = () => canvas.classList.add('on');
+  img.src = stillUrl;
+  return { pause() {}, resume() {}, destroy() {}, fallback: true };
+}
+
 function fallback(canvas: HTMLCanvasElement): Aurora {
   const host = canvas.parentElement;
   if (host) {
@@ -137,6 +168,7 @@ export function initAurora(canvas: HTMLCanvasElement, opts: AuroraOptions = {}):
   const Q = PRESETS[opts.quality ?? 'medium'];
   const reduced = opts.reducedMotion ?? matchMedia('(prefers-reduced-motion: reduce)').matches;
   const useMouse = opts.mouse ?? !isTouch;
+  if (softwareRenderer()) return still(canvas);
 
   let gl: WebGLRenderingContext | null = null;
   try {
@@ -222,10 +254,18 @@ export function initAurora(canvas: HTMLCanvasElement, opts: AuroraOptions = {}):
   let userPaused = false;
   let destroyed = false;
   const frameMs = 1000 / Q.fps - 1; // small margin: rAF ticks are not exactly regular
+  // a GPU too slow for the animation: frames measured after the first second; when most of 40 frames come
+  // at less than half the target rate, the aurora stays on its last frame
+  let tRun = 0;
+  let prevDraw = 0;
+  let seen = 0;
+  let slowN = 0;
+  let frozen = false;
   function frame(now: number) {
     raf = 0;
     if (!running()) return;
     raf = requestAnimationFrame(frame);
+    if (!tRun) tRun = now;
     const px = smooth.x;
     const py = smooth.y;
     smooth.x += (mouse.x - smooth.x) * 0.03;
@@ -235,15 +275,27 @@ export function initAurora(canvas: HTMLCanvasElement, opts: AuroraOptions = {}):
     speed += (Math.min(Math.sqrt(dx * dx + dy * dy) * 60, 1) - speed) * 0.1;
     if (now - last < frameMs) return;
     last = now;
+    if (prevDraw && now - tRun > 1000 && seen < 40) {
+      seen++;
+      if (now - prevDraw > frameMs * 2.2) slowN++;
+      if (seen === 40 && slowN >= 28) {
+        frozen = true;
+        sync();
+        return;
+      }
+    }
+    prevDraw = now;
     draw(clock());
   }
-  const running = () => !destroyed && !userPaused && inView && tabVisible && !reduced;
+  const running = () => !destroyed && !userPaused && !frozen && inView && tabVisible && !reduced;
   function sync() {
     if (running() && !raf) raf = requestAnimationFrame(frame);
     else if (!running() && raf) {
       cancelAnimationFrame(raf);
       raf = 0;
     }
+    // a pause is not a slow frame
+    if (!running()) prevDraw = 0;
   }
 
   let io: IntersectionObserver | null = null;

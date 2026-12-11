@@ -129,9 +129,11 @@ if (auroraCanvas) {
       auroraOff = false;
       auroraSync();
     });
+  // after the load event and an idle moment: the shader never competes with the first render
   const idle = (window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
-  if (idle) idle(start, { timeout: 1200 });
-  else setTimeout(start, 200);
+  const later = () => (idle ? idle(start, { timeout: 1200 }) : setTimeout(start, 200));
+  if (document.readyState === 'complete') later();
+  else window.addEventListener('load', later, { once: true });
 }
 
 window.addEventListener(
