@@ -1,0 +1,47 @@
+# J6 mockup data (source of truth since 11/12/2026). Media paths are relative to public/.
+title: { fr: "Brio", en: "Brio" }
+summary: { fr: "Mon assistant IA à modules : mails, agenda, posts, suivi de projets.", en: "My modular AI assistant: mail, calendar, posts, project tracking." }
+description: { fr: "Il lit mes mails et mon agenda, prépare mes contenus, suit mes projets et me prévient quand quelque chose bloque. Chaque action est journalisée et les droits sont limités.", en: "It reads my mail and calendar, drafts my content, tracks my projects and warns me when something is stuck. Every action is logged and rights are limited." }
+family: "soft"
+order: 9
+kind: "product"
+year: 2026
+role: { fr: "Conception et développement", en: "Design and development" }
+stack: ["Python", "Raspberry Pi", "Discord", "Kotlin", "Markdown"]
+image:
+  src: "/media/brio-assistant/card.webp"
+  small: "/media/brio-assistant/card-sm.webp"
+  alt: { fr: "Brio, assistant IA : le brief du matin, les mails, les actions", en: "Brio, AI assistant: morning brief, mail, actions" }
+  fit: "cover"
+  bg: "#0b1424"
+loop: "/media/brio-assistant/loop.mp4"
+video: true
+shots:
+  - image: "/media/brio-assistant/full.webp"
+    video: "/media/brio-assistant/video-voix.mp4"
+    poster: "/media/brio-assistant/poster.webp"
+    thumb: "/media/brio-assistant/card.webp"
+    alt: { fr: "Brio parle : brief du matin, tri des mails, actions validées (données fictives, son à activer)", en: "Brio speaks: morning brief, mail triage, approved actions (placeholder data, turn the sound on)" }
+  - image: "/media/brio-assistant/telephone-poster.webp"
+    video: "/media/brio-assistant/telephone.mp4"
+    poster: "/media/brio-assistant/telephone-poster.webp"
+    thumb: "/media/brio-assistant/telephone-poster.webp"
+    alt: { fr: "Le même échange, sur le téléphone", en: "The same exchange, on the phone" }
+    portrait: true
+  - image: "/media/brio/full.webp"
+    video: "/media/brio/video.mp4"
+    poster: "/media/brio/poster.webp"
+    thumb: "/media/brio/card.webp"
+    alt: { fr: "Écran refait avec des données fictives", en: "Screen rebuilt with placeholder data" }
+  - image: "/media/brio-recettes/full.webp"
+    video: "/media/brio-recettes/video.mp4"
+    poster: "/media/brio-recettes/poster.webp"
+    thumb: "/media/brio-recettes/card.webp"
+    alt: { fr: "Mode cuisine, sur téléphone", en: "Cooking mode, on a phone" }
+    portrait: true
+  - image: "/media/brio-android/full.webp"
+    video: "/media/brio-android/video.mp4"
+    poster: "/media/brio-android/poster.webp"
+    thumb: "/media/brio-android/card.webp"
+    alt: { fr: "Application Android", en: "Android app" }
+    portrait: true

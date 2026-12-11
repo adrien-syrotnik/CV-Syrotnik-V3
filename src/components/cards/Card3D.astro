@@ -1,0 +1,42 @@
+---
+// A card of the 3D corridor: the front, and a back that plays the project in a loop with what one can do.
+// Rendered once in a <template>: the corridor script clones it into the three.js scene (desktop only).
+import ProjectCard from './ProjectCard.astro';
+import Chips from '../Chips.astro';
+import { UI } from '../../lib/ui-icons';
+import type { Project } from '../../lib/projects';
+import type { Locale } from '../../i18n/ui';
+import { useT } from '../../i18n/utils';
+
+interface Props { project: Project; locale: Locale }
+const { project: p, locale } = Astro.props;
+const t = useT(locale);
+const d = p.data;
+const acts: { act: string; icon: string; label: string }[] = [];
+if (d.play) acts.push({ act: 'play', icon: UI.play, label: t('play') });
+if (d.video) acts.push({ act: 'video', icon: acts.length ? UI.video : UI.play, label: t('video') });
+acts.push({ act: 'see', icon: UI.arrowRight, label: t(acts.length ? 'see' : 'seeProject') });
+---
+<div class={'c3 fam-' + d.family} data-slug={p.id} data-loop-host={d.loop ? '' : undefined}>
+  <div class="flip">
+    <ProjectCard project={p} locale={locale} small />
+    <div class="face back" data-slug={p.id}>
+      <span class={'bk-media' + (d.image.fit === 'contain' ? ' contain' : '')} style={'--bg:' + d.image.bg}>
+        {d.loop
+          ? <video muted loop playsinline preload="none" aria-hidden="true" poster={d.image.small ?? d.image.src} data-src={d.loop}></video>
+          : <img src={d.image.small ?? d.image.src} alt="" draggable="false" />}
+      </span>
+      <span class="bk-body">
+        <b class="bk-title">{d.title[locale]}</b>
+        <Chips stack={d.stack} max={4} />
+        <span class="bk-actions">
+          {acts.map((a, i) => (
+            <button class={'bt' + (i === 0 ? ' main' : '')} type="button" data-act={a.act}>
+              {a.act === 'see' ? <>{a.label}<Fragment set:html={a.icon} /></> : <><Fragment set:html={a.icon} />{a.label}</>}
+            </button>
+          ))}
+        </span>
+      </span>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,39 @@
+# J6 mockup data (source of truth since 11/12/2026). Media paths are relative to public/.
+title: { fr: "Refonte de site vitrine", en: "Showcase site redesign" }
+summary: { fr: "Nouveau site pour un bureau d'études, domaine et hébergement repris.", en: "A new site for an engineering firm, including domain and hosting." }
+description: { fr: "Refonte complète du site : secteurs d'activité, références et reprise du nom de domaine et de l'hébergement.", en: "Full redesign of the site: sectors, case studies, and handover of the domain and hosting." }
+family: "clients"
+order: 5
+kind: "client"
+year: 2026
+client: { fr: "Bureau d'études", en: "Engineering firm" }
+role: { fr: "Conception et développement", en: "Design and development" }
+stack: ["React", "TanStack", "Hono", "TypeScript", "Tailwind", "Docker"]
+image:
+  src: "/media/refonte-site-bureau-etudes/refonte-site-bureau-etudes-1280.webp"
+  small: "/media/refonte-site-bureau-etudes/refonte-site-bureau-etudes-640.webp"
+  alt: { fr: "Les secteurs, photos de chantiers floutées", en: "The sectors, site photos blurred" }
+  fit: "cover"
+  bg: "#0b0b0b"
+loop: "/media/refonte-site-bureau-etudes/loop.mp4"
+placeholderData: true
+video: true
+shots:
+  - image: "/media/refonte-site-bureau-etudes/refonte-site-bureau-etudes-1.webp"
+    video: "/media/refonte-site-bureau-etudes/refonte-site-bureau-etudes-1.mp4"
+    poster: "/media/refonte-site-bureau-etudes/refonte-site-bureau-etudes-1.webp"
+    thumb: "/media/refonte-site-bureau-etudes/refonte-site-bureau-etudes-1.webp"
+    alt: { fr: "L'accueil et les secteurs", en: "Home page and sectors" }
+  - image: "/media/refonte-site-bureau-etudes/refonte-site-bureau-etudes-2.webp"
+    video: "/media/refonte-site-bureau-etudes/refonte-site-bureau-etudes-2.mp4"
+    poster: "/media/refonte-site-bureau-etudes/refonte-site-bureau-etudes-2.webp"
+    thumb: "/media/refonte-site-bureau-etudes/refonte-site-bureau-etudes-2.webp"
+    alt: { fr: "La grille des références", en: "The case study grid" }
+  - image: "/media/refonte-site-bureau-etudes/refonte-site-bureau-etudes-3.webp"
+    video: "/media/refonte-site-bureau-etudes/refonte-site-bureau-etudes-3.mp4"
+    poster: "/media/refonte-site-bureau-etudes/refonte-site-bureau-etudes-3.webp"
+    thumb: "/media/refonte-site-bureau-etudes/refonte-site-bureau-etudes-3.webp"
+    alt: { fr: "Une fiche référence", en: "A case study page" }
+  - image: "/media/refonte-site-bureau-etudes/refonte-site-bureau-etudes-2048.webp"
+    thumb: "/media/refonte-site-bureau-etudes/refonte-site-bureau-etudes-640.webp"
+    alt: { fr: "Les secteurs, photos de chantiers floutées", en: "The sectors, site photos blurred" }

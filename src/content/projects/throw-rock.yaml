@@ -1,0 +1,33 @@
+# J6 mockup data (source of truth since 11/12/2026). Media paths are relative to public/.
+title: { fr: "Throw Rock", en: "Throw Rock" }
+summary: { fr: "Mon premier test sous Unity : lancer des pierres.", en: "My first Unity test: throwing rocks." }
+description: { fr: "Le début d'un objectif : travailler un jour dans le jeu vidéo.", en: "The start of a goal: working in video games one day." }
+family: "jeux"
+order: 32
+kind: "game"
+year: 2020
+role: { fr: "Conception et développement", en: "Design and development" }
+stack: ["Unity", "C#"]
+links:
+  video: "https://www.youtube.com/watch?v=iTcdKPDxxeI"
+image:
+  src: "/media/yt-throw-rock/throw-rock-best-1280.webp"
+  small: "/media/yt-throw-rock/throw-rock-best-1280-sm.webp"
+  alt: { fr: "Une partie", en: "Gameplay" }
+  fit: "contain"
+  bg: "#0b1424"
+loop: "/media/yt-throw-rock/loop.mp4"
+video: true
+shots:
+  - image: "/media/yt-throw-rock/throw-rock-1.webp"
+    video: "/media/yt-throw-rock/throw-rock-1.mp4"
+    poster: "/media/yt-throw-rock/throw-rock-1.webp"
+    thumb: "/media/yt-throw-rock/throw-rock-1.webp"
+    alt: { fr: "Une partie", en: "Gameplay" }
+    portrait: true
+  - image: "/media/yt-throw-rock/throw-rock-2.webp"
+    video: "/media/yt-throw-rock/throw-rock-2.mp4"
+    poster: "/media/yt-throw-rock/throw-rock-2.webp"
+    thumb: "/media/yt-throw-rock/throw-rock-2.webp"
+    alt: { fr: "Une partie", en: "Gameplay" }
+    portrait: true

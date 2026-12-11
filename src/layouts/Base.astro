@@ -1,0 +1,78 @@
+---
+import '../styles/global.css';
+import { Font } from 'astro:assets';
+import Rail from '../components/Rail.astro';
+import type { Locale } from '../i18n/ui';
+import { useT } from '../i18n/utils';
+import { homeUrl } from '../i18n/routes';
+import { profile } from '../data/profile';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  /** Path of the same page in each language, e.g. { fr: '/', en: '/en/' } */
+  alternates: { fr: string; en: string };
+  ogImage?: string;
+  /** Home page: JSON-LD Person, aurora, section links as anchors */
+  home?: boolean;
+  /** Classes of <html> (a project page sets "pg-open": the phone bar hides, as over the home page) */
+  htmlClass?: string;
+  /** Target of the skip link */
+  skipTo?: string;
+  footer?: boolean;
+}
+const { locale, title, description, alternates, ogImage, home = false, htmlClass, skipTo = 'main', footer = true } = Astro.props;
+const t = useT(locale);
+const abs = (path: string) => new URL(path, Astro.site).href;
+const canonical = abs(alternates[locale]);
+const jsonLd = home
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'Person',
+      name: profile.name,
+      jobTitle: profile.title[locale],
+      url: canonical,
+      sameAs: [profile.github, profile.linkedin],
+      worksFor: { '@type': 'Organization', name: profile.company.name, url: profile.company.url },
+    }
+  : null;
+---
+<!doctype html>
+<html lang={locale} data-theme="dark" class={htmlClass}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0F1F2F" />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="fr" href={abs(alternates.fr)} />
+    <link rel="alternate" hreflang="en" href={abs(alternates.en)} />
+    <link rel="alternate" hreflang="x-default" href={abs(alternates.fr)} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content={home ? 'profile' : 'article'} />
+    <meta property="og:site_name" content={profile.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={locale === 'fr' ? 'fr_FR' : 'en_US'} />
+    <meta property="og:locale:alternate" content={locale === 'fr' ? 'en_US' : 'fr_FR'} />
+    {ogImage && <meta property="og:image" content={abs(ogImage)} />}
+    {ogImage && <meta property="og:image:width" content="1200" />}
+    {ogImage && <meta property="og:image:height" content="630" />}
+    <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
+    <Font cssVariable="--font-body" preload />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  </head>
+  <body>
+    <a class="skip" href={'#' + skipTo}>{t('skip')}</a>
+    {home && <div class="aurora" aria-hidden="true"><canvas id="aurora"></canvas></div>}
+    <Rail locale={locale} alternates={alternates} base={home ? '' : homeUrl[locale]} />
+    <slot />
+    {footer && <footer>&copy; {new Date().getFullYear()} {profile.name}</footer>}
+    <script>
+      import '../scripts/site';
+    </script>
+  </body>
+</html>

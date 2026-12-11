@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cv.adrien-syrotnik.fr/sitemap-index.xml

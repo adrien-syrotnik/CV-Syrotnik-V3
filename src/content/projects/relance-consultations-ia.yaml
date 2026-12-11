@@ -1,0 +1,27 @@
+# J6 mockup data (source of truth since 11/12/2026). Media paths are relative to public/.
+title: { fr: "Relance des consultations par IA", en: "AI follow-up of tenders" }
+summary: { fr: "Suivi des appels d'offres reçus par mail et relances automatiques.", en: "Tracking of incoming tenders from the mailbox and automatic follow-ups." }
+description: { fr: "Une appli web qui lit la boîte mail, classe les consultations, relance les sous-traitants et signale les échéances. Le client garde la main : tout est relisible avant envoi.", en: "A web app that reads the mailbox, sorts the tenders, chases subcontractors and flags deadlines. The client stays in control: everything can be reviewed before sending." }
+family: "clients"
+order: 1
+kind: "client"
+year: 2026
+ongoing: true
+client: { fr: "Bureau d'études", en: "Engineering firm" }
+role: { fr: "Conception et développement", en: "Design and development" }
+stack: ["Next.js", "React", "TypeScript", "PostgreSQL", "Drizzle ORM", "Microsoft Graph", "LLM"]
+image:
+  src: "/media/consultation/card.webp"
+  small: "/media/consultation/card-sm.webp"
+  alt: { fr: "Écran refait avec des données fictives", en: "Screen rebuilt with placeholder data" }
+  fit: "cover"
+  bg: "#0b1424"
+loop: "/media/consultation/loop.mp4"
+placeholderData: true
+video: true
+shots:
+  - image: "/media/consultation/full.webp"
+    video: "/media/consultation/video.mp4"
+    poster: "/media/consultation/poster.webp"
+    thumb: "/media/consultation/card.webp"
+    alt: { fr: "Écran refait avec des données fictives", en: "Screen rebuilt with placeholder data" }

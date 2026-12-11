@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Carmino</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #231F20; overflow: hidden; }
+  #c { outline: none; display: block; width: 100vw; height: 100vh; background: #231F20; }
+  #load { position: fixed; inset: 0; display: grid; place-items: center; color: #ddd; font: 15px/1.4 system-ui, sans-serif; }
+  #load .bar { width: min(320px, 70vw); height: 6px; margin-top: 10px; background: #ffffff22; border-radius: 3px; overflow: hidden; }
+  #load .bar i { display: block; height: 100%; width: 0; background: #c5a86a; }
+  #msg { position: fixed; left: 0; right: 0; bottom: 0; padding: 10px; background: #a00; color: #fff; font: 14px system-ui, sans-serif; display: none; }
+</style>
+</head>
+<body>
+<canvas id="c" tabindex="-1"></canvas>
+<div id="load"><div><div>Chargement de Carmino…</div><div class="bar"><i id="bar"></i></div></div></div>
+<div id="msg"></div>
+<script>
+  // Uncompressed build: works with any static server (no Content-Encoding needed). See dl/LISEZMOI-serveur.md.
+  var canvas = document.getElementById('c');
+  var config = {
+    dataUrl: 'Build/BUILD.data',
+    frameworkUrl: 'Build/BUILD.framework.js',
+    codeUrl: 'Build/BUILD.wasm',
+    streamingAssetsUrl: 'StreamingAssets',
+    companyName: 'DefaultCompany',
+    productName: 'Carmino',
+    productVersion: '0.1.0',
+    showBanner: function (m, type) { if (type === 'error') { var e = document.getElementById('msg'); e.textContent = m; e.style.display = 'block'; } else console.warn(m); }
+  };
+  if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) config.devicePixelRatio = 1;
+  var s = document.createElement('script');
+  s.src = 'Build/BUILD.loader.js';
+  s.onload = function () {
+    createUnityInstance(canvas, config, function (p) { document.getElementById('bar').style.width = (100 * p) + '%'; })
+      .then(function (u) { window.unityInstance = u; document.getElementById('load').remove(); canvas.focus(); })
+      .catch(function (m) { config.showBanner(String(m), 'error'); });
+  };
+  document.body.appendChild(s);
+  // clicking the game gives it the keyboard
+  canvas.addEventListener('pointerdown', function () { canvas.focus(); });
+</script>
+</body>
+</html>

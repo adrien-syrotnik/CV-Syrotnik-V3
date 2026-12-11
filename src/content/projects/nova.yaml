@@ -1,0 +1,24 @@
+# J6 mockup data (source of truth since 11/12/2026). Media paths are relative to public/.
+title: { fr: "Nova", en: "Nova" }
+summary: { fr: "Plugin Claude Code qui cadre, code, teste et déploie un projet par cycles.", en: "A Claude Code plugin that scopes, codes, tests and ships a project in cycles." }
+description: { fr: "Cadrage en une matinée, puis livraison par cycles avec agents en parallèle, contrôles automatiques et une démo à chaque cycle. L'outil de tous mes projets Sinortica.", en: "Scoping in a morning, then delivery in cycles with parallel agents, automated gates and a demo each cycle. The tool behind all my Sinortica projects." }
+family: "soft"
+order: 8
+kind: "tool"
+year: 2026
+role: { fr: "Conception et développement", en: "Design and development" }
+stack: ["TypeScript", "Claude Code", "MCP", "Codex", "Playwright", "Docker"]
+image:
+  src: "/media/nova/card.webp"
+  small: "/media/nova/card-sm.webp"
+  alt: { fr: "Écran refait avec des données fictives", en: "Screen rebuilt with placeholder data" }
+  fit: "cover"
+  bg: "#0b1424"
+loop: "/media/nova/loop.mp4"
+video: true
+shots:
+  - image: "/media/nova/full.webp"
+    video: "/media/nova/video.mp4"
+    poster: "/media/nova/poster.webp"
+    thumb: "/media/nova/card.webp"
+    alt: { fr: "Écran refait avec des données fictives", en: "Screen rebuilt with placeholder data" }

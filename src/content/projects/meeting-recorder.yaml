@@ -1,0 +1,24 @@
+# J6 mockup data (source of truth since 11/12/2026). Media paths are relative to public/.
+title: { fr: "Meeting Recorder", en: "Meeting Recorder" }
+summary: { fr: "Enregistre mes réunions, les transcrit et en tire un résumé.", en: "Records my meetings, transcribes them and writes a summary." }
+description: { fr: "Un outil local avec un panneau de conseils en direct pendant la réunion, lancé depuis mon tableau de bord.", en: "A local tool with a live coaching panel during the meeting, launched from my dashboard." }
+family: "soft"
+order: 13
+kind: "tool"
+year: 2026
+role: { fr: "Conception et développement", en: "Design and development" }
+stack: ["Python", "Tkinter", "Speech-to-text API", "LLM"]
+image:
+  src: "/media/meeting-recorder/card.webp"
+  small: "/media/meeting-recorder/card-sm.webp"
+  alt: { fr: "Écran refait avec des données fictives", en: "Screen rebuilt with placeholder data" }
+  fit: "cover"
+  bg: "#0b1424"
+loop: "/media/meeting-recorder/loop.mp4"
+video: true
+shots:
+  - image: "/media/meeting-recorder/full.webp"
+    video: "/media/meeting-recorder/video.mp4"
+    poster: "/media/meeting-recorder/poster.webp"
+    thumb: "/media/meeting-recorder/card.webp"
+    alt: { fr: "Écran refait avec des données fictives", en: "Screen rebuilt with placeholder data" }

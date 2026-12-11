@@ -1,0 +1,42 @@
+# J6 mockup data (source of truth since 11/12/2026). Media paths are relative to public/.
+title: { fr: "Montage vidéo automatisé", en: "Automated video editing" }
+summary: { fr: "Mes vidéos LinkedIn montées par script.", en: "My LinkedIn videos edited by script." }
+description: { fr: "Du texte à la vidéo publiée : montage, sous-titres et publication pilotés par du code.", en: "From text to published video: editing, captions and publishing driven by code." }
+family: "soft"
+order: 15
+kind: "personal"
+year: 2026
+role: { fr: "Conception et développement", en: "Design and development" }
+stack: ["HTML", "Chrome render", "FFmpeg", "API"]
+image:
+  src: "/media/montage-video-automatise/montage-video-automatise-1280.webp"
+  small: "/media/montage-video-automatise/montage-video-automatise-640.webp"
+  alt: { fr: "Le mur de projets du showreel", en: "The showreel project wall" }
+  fit: "cover"
+  bg: "#0b1424"
+loop: "/media/montage-video-automatise/loop.mp4"
+video: true
+shots:
+  - image: "/media/montage-video-automatise/montage-video-automatise-1.webp"
+    video: "/media/montage-video-automatise/montage-video-automatise-1.mp4"
+    poster: "/media/montage-video-automatise/montage-video-automatise-1.webp"
+    thumb: "/media/montage-video-automatise/montage-video-automatise-1.webp"
+    alt: { fr: "Showreel : le mur de projets", en: "Showreel: the project wall" }
+  - image: "/media/montage-video-automatise/montage-video-automatise-2.webp"
+    video: "/media/montage-video-automatise/montage-video-automatise-2.mp4"
+    poster: "/media/montage-video-automatise/montage-video-automatise-2.webp"
+    thumb: "/media/montage-video-automatise/montage-video-automatise-2.webp"
+    alt: { fr: "Showreel : les outils IA", en: "Showreel: the AI tools" }
+  - image: "/media/montage-video-automatise/montage-video-automatise-3.webp"
+    video: "/media/montage-video-automatise/montage-video-automatise-3.mp4"
+    poster: "/media/montage-video-automatise/montage-video-automatise-3.webp"
+    thumb: "/media/montage-video-automatise/montage-video-automatise-3.webp"
+    alt: { fr: "Trois shorts verticaux", en: "Three vertical shorts" }
+  - image: "/media/montage-video-automatise/montage-video-automatise-4.webp"
+    video: "/media/montage-video-automatise/montage-video-automatise-4.mp4"
+    poster: "/media/montage-video-automatise/montage-video-automatise-4.webp"
+    thumb: "/media/montage-video-automatise/montage-video-automatise-4.webp"
+    alt: { fr: "L'outil de revue et ses notes horodatées", en: "The review tool and its timestamped notes" }
+  - image: "/media/montage-video-automatise/montage-video-automatise-2048.webp"
+    thumb: "/media/montage-video-automatise/montage-video-automatise-640.webp"
+    alt: { fr: "Le mur de projets du showreel", en: "The showreel project wall" }

@@ -1,0 +1,25 @@
+# J6 mockup data (source of truth since 11/12/2026). Media paths are relative to public/.
+title: { fr: "Pulsar", en: "Pulsar" }
+summary: { fr: "Supervision maison : un agent par serveur, alertes sur Discord.", en: "In-house monitoring: one agent per server, alerts on Discord." }
+description: { fr: "Un petit outil pour remplacer cinq outils de supervision. Aucun port ouvert sur l'agent, une API en lecture seule, et rien ne quitte un serveur sans nettoyage.", en: "A small tool to replace five monitoring tools. No open port on the agent, a read-only API, and nothing leaves a server without scrubbing." }
+family: "soft"
+order: 11
+kind: "tool"
+year: 2026
+ongoing: true
+role: { fr: "Conception et développement", en: "Design and development" }
+stack: ["Go", "SQLite", "Docker", "systemd"]
+image:
+  src: "/media/pulsar/card.webp"
+  small: "/media/pulsar/card-sm.webp"
+  alt: { fr: "Écran refait avec des données fictives", en: "Screen rebuilt with placeholder data" }
+  fit: "cover"
+  bg: "#0b1424"
+loop: "/media/pulsar/loop.mp4"
+video: true
+shots:
+  - image: "/media/pulsar/full.webp"
+    video: "/media/pulsar/video.mp4"
+    poster: "/media/pulsar/poster.webp"
+    thumb: "/media/pulsar/card.webp"
+    alt: { fr: "Écran refait avec des données fictives", en: "Screen rebuilt with placeholder data" }

@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import { useT } from '../i18n/utils';
+const t = useT('fr');
+const en = useT('en');
+---
+<Base locale="fr" title={t('notfound.title') + ' | Adrien Syrotnik'} description={t('notfound.title')} alternates={{ fr: '/404/', en: '/en/' }}>
+  <main id="main">
+    <section class="wrap nf">
+      <div>
+        <h1>{t('notfound.title')}</h1>
+        <p>{t('notfound.text')}</p>
+        <div class="cta-row">
+          <a class="btn btn-cta" href="/"><span>{t('notfound.home')}</span></a>
+          <a class="btn btn-2" href="/en/" hreflang="en" lang="en"><span>{en('notfound.home')}</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+</Base>

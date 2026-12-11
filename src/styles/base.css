@@ -1,0 +1,74 @@
+/* Tokens (from sinortica.fr), reset, grain, aurora.
+   Ported from the validated J6 mockup (maquettes-v6/J6.html). Global on purpose: the corridor clones
+   its cards into the three.js scene, outside any component scope. */
+@property --border-angle{syntax:"<angle>";initial-value:0deg;inherits:false}
+@property --shimmer-pos{syntax:"<percentage>";initial-value:-100%;inherits:false}
+
+/* Tokens copied from sinortica.fr (app/globals.css) */
+:root{
+  --surface:oklch(0.15 0.04 250);
+  --surface-alt:oklch(0.18 0.03 250);
+  --card:oklch(0.195 0.032 250);
+  --accent:oklch(0.72 0.14 175);
+  --accent-light:oklch(0.85 0.10 175);
+  --accent-deep:oklch(0.55 0.15 170);
+  --gold:oklch(0.75 0.10 80);
+  --fg:#e8edf3;
+  --muted:oklch(0.78 0.02 250);
+  --dim:oklch(0.65 0.02 250);
+  --line:oklch(0.72 0.14 175 / 0.12);
+  --line-strong:oklch(0.72 0.14 175 / 0.28);
+  --accent-15:oklch(0.72 0.14 175 / 0.15);
+  --accent-40:oklch(0.72 0.14 175 / 0.40);
+  --shadow:0 18px 50px rgb(2 6 16 / 0.45);
+  --rail:68px;
+  --font:var(--font-body,"Satoshi"),ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+html[data-theme="light"]{
+  --surface:#F1F5F9;
+  --surface-alt:#ffffff;
+  --card:#ffffff;
+  --accent:#0d9488;
+  --accent-light:#0f766e;
+  --accent-deep:#0f766e;
+  --gold:#a3823c;
+  --fg:#1E3A5F;
+  --muted:#3D5068;
+  --dim:#64748B;
+  --line:#dbe3ec;
+  --line-strong:#b9c6d6;
+  --accent-15:rgb(13 148 136 / 0.14);
+  --accent-40:rgb(13 148 136 / 0.35);
+  --shadow:0 14px 40px rgb(30 58 95 / 0.12);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--surface);color:var(--fg);font-family:var(--font);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+button{cursor:pointer;border:0;background:none;font:inherit;color:inherit;padding:0}
+ul,ol{list-style:none;margin:0;padding:0}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-weight:400;letter-spacing:-0.035em;line-height:1.15}
+::selection{background:var(--accent-40);color:var(--fg)}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:var(--surface)}
+::-webkit-scrollbar-thumb{background:var(--accent-40);border-radius:3px}
+:focus-visible{outline:2px solid var(--accent-light);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:8px;z-index:100;background:var(--accent);color:#04201c;padding:8px 14px;border-radius:8px}
+.skip:focus{left:calc(var(--rail) + 12px)}
+
+/* Grain, as on sinortica.fr */
+body::before{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.03;mix-blend-mode:overlay;transform:translateZ(0);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ---------- Aurora (WebGL shader of sinortica.fr) ---------- */
+.aurora{position:fixed;left:0;right:0;top:0;height:min(100vh,1080px);z-index:0;pointer-events:none;background:var(--surface);transition:opacity .6s ease}
+.aurora canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 2s ease-out}
+.aurora canvas.on{opacity:1}
+.aurora::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(to bottom,transparent,var(--surface))}
+html[data-theme="light"] .aurora canvas{display:none}
+html[data-theme="light"] .aurora{background:
+  radial-gradient(60% 55% at 18% 8%,rgb(45 212 191 / .28),transparent 70%),
+  radial-gradient(50% 45% at 85% 22%,rgb(197 168 106 / .26),transparent 70%),var(--surface)}

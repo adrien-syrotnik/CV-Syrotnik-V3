@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="18.436665mm"
+   height="24.063566mm"
+   viewBox="0 0 18.436665 24.063566"
+   version="1.1"
+   id="svg1"
+   xml:space="preserve"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg"><defs
+     id="defs1" /><g
+     id="layer4"
+     transform="translate(610.51594,95.434505)"><g
+       id="g101"
+       style="stroke-width:3.4;stroke-dasharray:none"
+       transform="translate(-219.39632,-94.88951)"><path
+         style="fill:none;fill-opacity:1;stroke:#1a2f45;stroke-width:3.4;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:5;stroke-dasharray:none;stroke-opacity:1"
+         d="m -265.5909,35.920573 c 3.69701,4.77985 7.65625,9.79375 5.49896,12.29876 -1.57853,1.8882 -7.01657,1.76387 -13.78007,1.16014"
+         title="sin(x)"
+         id="path97"
+         transform="translate(-114.8962,-27.958431)" /><path
+         style="fill:none;fill-opacity:1;stroke:#14b8a6;stroke-width:3.4;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:5;stroke-dasharray:none;stroke-opacity:1"
+         d="m -383.31551,15.011445 c -3.69701,-4.779848 -7.65625,-9.7937547 -5.49896,-12.2987597 1.57853,-1.88820497 7.01657,-1.76387097 13.78007,-1.160141"
+         title="sin(x)"
+         id="path98" /></g></g></svg>

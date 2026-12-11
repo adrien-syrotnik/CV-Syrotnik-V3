@@ -1,0 +1,38 @@
+# CV (static site) behind the shared Traefik on the OVH VPS.
+services:
+  cv:
+    build:
+      context: .
+    image: cv-syrotnik:static
+    container_name: cv-syrotnik
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 64m
+    cpus: 0.25
+    pids_limit: 64
+    healthcheck:
+      test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1:8080/healthz"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+    networks: [perso]
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=perso
+      - traefik.http.routers.perso-cv.rule=Host(`cv.adrien-syrotnik.fr`)
+      - traefik.http.routers.perso-cv.entrypoints=websecure
+      - traefik.http.routers.perso-cv.tls.certresolver=le
+      - traefik.http.services.perso-cv.loadbalancer.server.port=8080
+      - traefik.http.routers.perso-cv.middlewares=perso-cv-ratelimit
+      - traefik.http.middlewares.perso-cv-ratelimit.ratelimit.average=50
+      - traefik.http.middlewares.perso-cv-ratelimit.ratelimit.burst=150
+
+networks:
+  perso:
+    external: true

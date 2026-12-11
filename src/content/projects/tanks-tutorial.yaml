@@ -1,0 +1,45 @@
+# J6 mockup data (source of truth since 11/12/2026). Media paths are relative to public/.
+title: { fr: "Tanks! (tutoriel Unity)", en: "Tanks! (Unity tutorial)" }
+summary: { fr: "Démo de jeu de tanks suivie d'un tutoriel Unity.", en: "Tank game demo built from a Unity tutorial." }
+description: { fr: "Un exercice d'apprentissage. À ne pas confondre avec Tanks.io, mon jeu de 2026.", en: "A learning exercise. Not to be confused with Tanks.io, my 2026 game." }
+family: "jeux"
+order: 30
+kind: "game"
+year: 2022
+role: { fr: "Apprentissage", en: "Learning" }
+stack: ["Unity", "C#"]
+links:
+  video: "https://www.youtube.com/watch?v=S18ViemFLXc"
+  download: "/dl/Tanks!.zip"
+image:
+  src: "/media/yt-tanks-tutorial/tanks-tutorial-best-1280.webp"
+  small: "/media/yt-tanks-tutorial/tanks-tutorial-best-1280-sm.webp"
+  alt: { fr: "Manche 1", en: "Round 1" }
+  fit: "contain"
+  bg: "#ffbf69"
+loop: "/media/yt-tanks-tutorial/loop.mp4"
+video: true
+shots:
+  - image: "/media/yt-tanks-tutorial/tanks-tutorial-1.webp"
+    video: "/media/yt-tanks-tutorial/tanks-tutorial-1.mp4"
+    poster: "/media/yt-tanks-tutorial/tanks-tutorial-1.webp"
+    thumb: "/media/yt-tanks-tutorial/tanks-tutorial-1.webp"
+    alt: { fr: "Manche 1", en: "Round 1" }
+  - image: "/media/yt-tanks-tutorial/tanks-tutorial-2.webp"
+    video: "/media/yt-tanks-tutorial/tanks-tutorial-2.mp4"
+    poster: "/media/yt-tanks-tutorial/tanks-tutorial-2.webp"
+    thumb: "/media/yt-tanks-tutorial/tanks-tutorial-2.webp"
+    alt: { fr: "Un tir", en: "Firing" }
+  - image: "/media/yt-tanks-tutorial/tanks-tutorial-3.webp"
+    video: "/media/yt-tanks-tutorial/tanks-tutorial-3.mp4"
+    poster: "/media/yt-tanks-tutorial/tanks-tutorial-3.webp"
+    thumb: "/media/yt-tanks-tutorial/tanks-tutorial-3.webp"
+    alt: { fr: "Fin de manche", en: "End of a round" }
+  - image: "/media/yt-tanks-tutorial/tanks-tutorial-4.webp"
+    video: "/media/yt-tanks-tutorial/tanks-tutorial-4.mp4"
+    poster: "/media/yt-tanks-tutorial/tanks-tutorial-4.webp"
+    thumb: "/media/yt-tanks-tutorial/tanks-tutorial-4.webp"
+    alt: { fr: "Duel", en: "Duel" }
+  - image: "/media/archive/tanks-tutorial.webp"
+    thumb: "/media/archive/tanks-tutorial.webp"
+    alt: { fr: "Visuel du tutoriel", en: "Tutorial visual" }

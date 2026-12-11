@@ -1,0 +1,31 @@
+---
+// Front of a project card: the desktop list and the front face of a corridor card.
+import Badge from './Badge.astro';
+import { kicker, type Project } from '../../lib/projects';
+import { projectUrl } from '../../i18n/routes';
+import type { Locale } from '../../i18n/ui';
+
+interface Props {
+  project: Project;
+  locale: Locale;
+  /** List view: lazy image and a loop that plays under the pointer */
+  list?: boolean;
+  /** Start with the 640 px image (corridor: the script swaps in the large one when the card comes near) */
+  small?: boolean;
+}
+const { project: p, locale, list = false, small = false } = Astro.props;
+const d = p.data;
+---
+<a class="pc face" href={projectUrl(p.id, locale)} data-slug={p.id} data-loop-host={list && d.loop ? '' : undefined}>
+  <span class={'pc-img' + (d.image.fit === 'contain' ? ' contain' : '')} style={'--bg:' + d.image.bg}>
+    <Badge project={p} locale={locale} />
+    <img src={small ? (d.image.small ?? d.image.src) : d.image.src} alt={d.image.alt[locale]} loading={list ? 'lazy' : undefined} draggable="false" width="1280" height="768" />
+    {list && d.loop && <video class="pc-vid" muted loop playsinline preload="none" aria-hidden="true" data-src={d.loop}></video>}
+  </span>
+  <span class="pc-body">
+    <span class="pc-kick">{kicker(p, locale)}</span>
+    <span class="pc-title">{d.title[locale]}</span>
+    <span class="pc-sum">{d.summary[locale]}</span>
+    <span class="pc-stack">{d.stack.slice(0, 4).join(' · ')}</span>
+  </span>
+</a>

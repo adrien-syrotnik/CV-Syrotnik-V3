@@ -1,0 +1,30 @@
+# J6 mockup data (source of truth since 11/12/2026). Media paths are relative to public/.
+title: { fr: "Voxel Smash", en: "Voxel Smash" }
+summary: { fr: "Combat 2.5D en un contre un où les coups projettent l'adversaire à travers le décor.", en: "2.5D one-versus-one fighter where hits send the opponent through a destructible set." }
+description: { fr: "Un décor destructible, une simulation pure à 60 ticks par seconde et des tests unitaires.", en: "A destructible set, a pure 60 ticks-per-second simulation and unit tests." }
+family: "jeux"
+order: 20
+kind: "game"
+year: 2026
+ongoing: true
+role: { fr: "Conception et développement", en: "Design and development" }
+stack: ["Godot 4", "GDScript"]
+image:
+  src: "/media/krak-a/card.webp"
+  small: "/media/krak-a/card-sm.webp"
+  alt: { fr: "Un coup projette le joueur à travers un mur", en: "A hit sends the fighter through a wall" }
+  fit: "cover"
+  bg: "#0b1424"
+loop: "/media/krak-a/loop.mp4"
+video: true
+shots:
+  - image: "/media/krak-a/full.webp"
+    video: "/media/krak-a/video.mp4"
+    poster: "/media/krak-a/poster.webp"
+    thumb: "/media/krak-a/card.webp"
+    alt: { fr: "Un coup projette le joueur à travers un mur", en: "A hit sends the fighter through a wall" }
+  - image: "/media/krak-b/full.webp"
+    video: "/media/krak-b/video.mp4"
+    poster: "/media/krak-b/poster.webp"
+    thumb: "/media/krak-b/card.webp"
+    alt: { fr: "Coup contre un mur", en: "A hit against a wall" }

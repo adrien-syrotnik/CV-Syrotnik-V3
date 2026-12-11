@@ -1,0 +1,61 @@
+# J6 mockup data (source of truth since 11/12/2026). Media paths are relative to public/.
+title: { fr: "Site CV : v1, v2, v3", en: "CV website: v1, v2, v3" }
+summary: { fr: "Cinq ans de CV en ligne : du HTML simple à Astro, et ce que chaque version m'a appris.", en: "Five years of online CV: from plain HTML to Astro, and what each version taught me." }
+description: { fr: "Trois versions, trois piles techniques. La v1 date de mes débuts dans le web, la v2 était une application Angular, la v3 (ce site) est statique, bilingue et sans bibliothèque côté navigateur.", en: "Three versions, three tech stacks. v1 dates from my first steps in the web, v2 was an Angular application, v3 (this site) is static, bilingual and has no client-side framework." }
+family: "soft"
+order: 17
+kind: "personal"
+year: 2026
+since: 2021
+ongoing: true
+role: { fr: "Conception et développement", en: "Design and development" }
+stack: ["Astro", "TypeScript", "Angular", "HTML", "CSS", "Docker"]
+links:
+  repo: "https://github.com/adrien-syrotnik/CV-Syrotnik-V2"
+image:
+  src: "/media/cv-versions/card.webp"
+  small: "/media/cv-versions/card-sm.webp"
+  alt: { fr: "Les trois versions du site côte à côte", en: "The three versions of the site side by side" }
+  fit: "cover"
+  bg: "#08111f"
+loop: "/media/cv-versions/loop.mp4"
+video: true
+shots:
+  - image: "/media/cv-versions/full.webp"
+    video: "/media/cv-versions/video.mp4"
+    poster: "/media/cv-versions/poster.webp"
+    thumb: "/media/cv-versions/card-sm.webp"
+    alt: { fr: "De la v1 à la v3, en fondu enchaîné", en: "From v1 to v3, cross-faded" }
+  - image: "/media/cv-versions/full.webp"
+    thumb: "/media/cv-versions/card-sm.webp"
+    alt: { fr: "Les trois versions côte à côte", en: "The three versions side by side" }
+  - image: "/media/cv-versions/v1.webp"
+    thumb: "/media/cv-versions/v1.webp"
+    alt: { fr: "La v1 (2021)", en: "v1 (2021)" }
+  - image: "/media/cv-versions/v2.webp"
+    thumb: "/media/cv-versions/v2.webp"
+    alt: { fr: "La v2 (2022)", en: "v2 (2022)" }
+  - image: "/media/cv-versions/v3.webp"
+    thumb: "/media/cv-versions/v3.webp"
+    alt: { fr: "La v3 : ce site", en: "v3: this site" }
+versions:
+  - name: "v1"
+    period: "2021"
+    stack: ["HTML", "CSS", "JavaScript", "Bootstrap"]
+    image: "/media/cv-versions/v1.webp"
+    alt: { fr: "Capture de la v1", en: "Screenshot of v1" }
+    note: { fr: "Ma première page web, hébergée sur GitHub Pages.", en: "My first web page, hosted on GitHub Pages." }
+    link: "https://adrien-syrotnik.github.io/CV-Syrotnik-V1/"
+  - name: "v2"
+    period: "2022"
+    stack: ["Angular 13", "Bootstrap", "Docker", "nginx"]
+    image: "/media/cv-versions/v2.webp"
+    alt: { fr: "Capture de la v2", en: "Screenshot of v2" }
+    note: { fr: "Une application Angular bilingue, servie par nginx.", en: "A bilingual Angular application served by nginx." }
+    link: "https://github.com/adrien-syrotnik/CV-Syrotnik-V2"
+  - name: "v3"
+    period: "2026"
+    stack: ["Astro 7", "TypeScript", "Content collections", "i18n FR/EN", "Docker"]
+    image: "/media/cv-versions/v3.webp"
+    alt: { fr: "La v3 : ce site", en: "v3: this site" }
+    note: { fr: "Statique, bilingue, sans framework côté navigateur.", en: "Static, bilingual, no client-side framework." }

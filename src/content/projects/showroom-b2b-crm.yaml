@@ -1,0 +1,26 @@
+# J6 mockup data (source of truth since 11/12/2026). Media paths are relative to public/.
+title: { fr: "Showroom B2B et CRM", en: "B2B showroom and CRM" }
+summary: { fr: "Showroom digital privé : catalogue, accès pros, rendez-vous, suivi des contacts.", en: "Private digital showroom: catalogue, trade access, appointments, contact tracking." }
+description: { fr: "Un espace réservé aux professionnels d'une marque de design : catalogue, prise de rendez-vous et suivi des contacts, relié à l'agenda et à la messagerie.", en: "A trade-only space for a design brand: catalogue, appointment booking and contact tracking, connected to calendar and mail." }
+family: "clients"
+order: 3
+kind: "client"
+year: 2026
+client: { fr: "Marque de design", en: "Design brand" }
+role: { fr: "Conception et développement", en: "Design and development" }
+stack: ["Next.js", "React", "PostgreSQL", "Redis", "S3", "Docker"]
+image:
+  src: "/media/showroom/card.webp"
+  small: "/media/showroom/card-sm.webp"
+  alt: { fr: "Écran refait avec des données fictives", en: "Screen rebuilt with placeholder data" }
+  fit: "cover"
+  bg: "#0b1424"
+loop: "/media/showroom/loop.mp4"
+placeholderData: true
+video: true
+shots:
+  - image: "/media/showroom/full.webp"
+    video: "/media/showroom/video.mp4"
+    poster: "/media/showroom/poster.webp"
+    thumb: "/media/showroom/card.webp"
+    alt: { fr: "Écran refait avec des données fictives", en: "Screen rebuilt with placeholder data" }

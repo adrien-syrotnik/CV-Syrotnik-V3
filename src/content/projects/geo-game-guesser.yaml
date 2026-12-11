@@ -1,0 +1,30 @@
+# J6 mockup data (source of truth since 11/12/2026). Media paths are relative to public/.
+title: { fr: "Geo Game Guesser", en: "Geo Game Guesser" }
+summary: { fr: "Retrouver sa position sur la carte d'un jeu vidéo.", en: "Find your position on a video game map." }
+description: { fr: "Un GeoGuessr pour jeux vidéo, en 3D et en 2D, avec panoramas 360° assemblés en Python (OpenCV).", en: "A GeoGuessr for video games, in 3D and 2D, with 360° panoramas stitched in Python (OpenCV)." }
+family: "jeux"
+order: 26
+kind: "game"
+year: 2024
+role: { fr: "Conception et développement", en: "Design and development" }
+stack: ["Svelte", "Leaflet", "Three.js", "Python", "OpenCV"]
+image:
+  src: "/media/geo-game-guesser/geo-game-guesser-4-1280.webp"
+  small: "/media/geo-game-guesser/geo-game-guesser-4-640.webp"
+  alt: { fr: "Jeu en 2D et carte du monde", en: "2D game and world map" }
+  fit: "cover"
+  bg: "#000b14"
+video: false
+shots:
+  - image: "/media/geo-game-guesser/geo-game-guesser-4-2048.webp"
+    thumb: "/media/geo-game-guesser/geo-game-guesser-4-640.webp"
+    alt: { fr: "Jeu en 2D et carte du monde", en: "2D game and world map" }
+  - image: "/media/geo-game-guesser/geo-game-guesser-1-2048.webp"
+    thumb: "/media/geo-game-guesser/geo-game-guesser-1-640.webp"
+    alt: { fr: "Vue 360° et mini-carte", en: "360° view and mini-map" }
+  - image: "/media/geo-game-guesser/geo-game-guesser-2-2048.webp"
+    thumb: "/media/geo-game-guesser/geo-game-guesser-2-640.webp"
+    alt: { fr: "Vue 360° et mini-carte", en: "360° view and mini-map" }
+  - image: "/media/geo-game-guesser/geo-game-guesser-3-2048.webp"
+    thumb: "/media/geo-game-guesser/geo-game-guesser-3-640.webp"
+    alt: { fr: "Résultat : l'écart entre la position devinée et la vraie", en: "Result: the gap between the guess and the real spot" }

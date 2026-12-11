@@ -1,0 +1,38 @@
+# J6 mockup data (source of truth since 11/12/2026). Media paths are relative to public/.
+title: { fr: "Vin Cave", en: "Wine Cellar" }
+summary: { fr: "On photographie l'étiquette, l'IA remplit la fiche du vin.", en: "Photograph the label, AI fills in the wine sheet." }
+description: { fr: "Application mobile et web qui suit le stock d'une cave. Retirée du serveur en novembre 2026.", en: "A mobile and web app that tracks a cellar's stock. Taken offline in November 2026." }
+family: "soft"
+order: 16
+kind: "personal"
+year: 2026
+role: { fr: "Conception et développement", en: "Design and development" }
+stack: ["TypeScript", "LLM", "Docker"]
+image:
+  src: "/media/vin-cave/vin-cave-1280.webp"
+  small: "/media/vin-cave/vin-cave-640.webp"
+  alt: { fr: "La liste et la fiche, sur deux téléphones", en: "The list and the wine card, on two phones" }
+  fit: "cover"
+  bg: "#0d1a22"
+loop: "/media/vin-cave/loop.mp4"
+placeholderData: true
+video: true
+shots:
+  - image: "/media/vin-cave/vin-cave-1.webp"
+    video: "/media/vin-cave/vin-cave-1.mp4"
+    poster: "/media/vin-cave/vin-cave-1.webp"
+    thumb: "/media/vin-cave/vin-cave-1.webp"
+    alt: { fr: "Sur ordinateur : liste, filtre et fiche", en: "Desktop: list, filter and wine card" }
+  - image: "/media/vin-cave/vin-cave-2.webp"
+    video: "/media/vin-cave/vin-cave-2.mp4"
+    poster: "/media/vin-cave/vin-cave-2.webp"
+    thumb: "/media/vin-cave/vin-cave-2.webp"
+    alt: { fr: "Au téléphone : photo d'étiquette et analyse", en: "On the phone: label photo and analysis" }
+  - image: "/media/vin-cave/vin-cave-3.webp"
+    video: "/media/vin-cave/vin-cave-3.mp4"
+    poster: "/media/vin-cave/vin-cave-3.webp"
+    thumb: "/media/vin-cave/vin-cave-3.webp"
+    alt: { fr: "Au téléphone : ajout à la cave", en: "On the phone: adding to the cellar" }
+  - image: "/media/vin-cave/vin-cave-2048.webp"
+    thumb: "/media/vin-cave/vin-cave-640.webp"
+    alt: { fr: "La liste et la fiche, sur deux téléphones", en: "The list and the wine card, on two phones" }

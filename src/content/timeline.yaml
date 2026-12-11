@@ -1,0 +1,60 @@
+# Experience and education, newest first (display order of the timeline).
+# end: missing = ongoing. details: one paragraph each. projectsLink: adds "See the projects".
+- id: sinortica
+  org: Sinortica
+  logo: ../assets/logos/sinortica.png
+  role: { fr: "fondateur", en: "founder" }
+  start: "2026-01"
+  current: true
+  projectsLink: true
+  details:
+    - { fr: "Applications web et outils IA livrés seul, du cadrage à la mise en ligne. À Reims.", en: "Web applications and AI tools delivered solo, from scoping to production. Based in Reims." }
+- id: bertrandt-cdi
+  org: Bertrandt
+  logo: ../assets/logos/bertrandt.png
+  role: { fr: "ingénieur Réalité Augmentée (CDI)", en: "Augmented Reality engineer (permanent)" }
+  start: "2024-09"
+  end: "2025-12"
+  details:
+    - { fr: "Applications AR/VR pour l'industrie automobile, à Paris.", en: "AR/VR applications for the automotive industry, in Paris." }
+    - { fr: "Planification d'un outil de matching CV / offre (LLM, RAG) pour la direction.", en: "Planning of a CV / job matching tool (LLM, RAG) for management." }
+- id: cesi
+  org: CESI
+  logo: ../assets/logos/cesi.png
+  role: { fr: "diplôme d'ingénieur informatique", en: "computer science engineering degree" }
+  start: "2019-09"
+  end: "2024-09"
+  details:
+    - { fr: "École d'ingénieurs en cinq ans à Reims, avec une formation à la gestion de projet.", en: "Five-year engineering school in Reims, with project management training." }
+- id: bertrandt-alternance
+  org: Bertrandt
+  logo: ../assets/logos/bertrandt.png
+  role: { fr: "développeur VR/AR en alternance", en: "VR/AR developer (work-study)" }
+  start: "2023-09"
+  end: "2024-09"
+  details:
+    - { fr: "Applications AR/VR pour l'industrie automobile, en parallèle de ma dernière année au CESI.", en: "AR/VR applications for the automotive industry, alongside my last year at CESI." }
+- id: cluj
+  org: { fr: "Université technique de Cluj-Napoca", en: "Technical University of Cluj-Napoca" }
+  logo: ../assets/logos/cluj.png
+  role: { fr: "stage VR/AR pour des musées", en: "VR/AR internship for museums" }
+  start: "2022-09"
+  end: "2023-02"
+  details:
+    - { fr: "Des poteries anciennes à manipuler en réalité virtuelle, et un moule en bronze qui prend vie en réalité augmentée.", en: "Ancient pottery to handle in virtual reality, and a bronze mould that comes to life in augmented reality." }
+- id: flexnetwork
+  org: Flexnetwork
+  logo: ../assets/logos/flexnetwork.png
+  role: { fr: "stage développeur Angular", en: "Angular developer internship" }
+  start: "2022-01"
+  end: "2022-04"
+  details:
+    - { fr: "Front-end d'une application web en Angular.", en: "Front end of a web application in Angular." }
+- id: adee
+  org: ADEE Electronic
+  logo: ../assets/logos/adee.png
+  role: { fr: "stage développeur full-stack", en: "full-stack developer internship" }
+  start: "2021-03"
+  end: "2021-06"
+  details:
+    - { fr: "Mon premier stage : développement web full-stack.", en: "My first internship: full-stack web development." }

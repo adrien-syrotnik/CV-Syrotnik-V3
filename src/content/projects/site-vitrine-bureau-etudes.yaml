@@ -1,0 +1,39 @@
+# J6 mockup data (source of truth since 11/12/2026). Media paths are relative to public/.
+title: { fr: "Site vitrine d'après maquette", en: "Showcase site from a design mockup" }
+summary: { fr: "Site d'un bureau d'ingénierie, développé d'après la maquette d'une graphiste.", en: "Website for an engineering firm, built from a graphic designer's mockup." }
+description: { fr: "De la maquette au code : un site vitrine rapide, avec références anonymisées et page équipe, en collaboration avec une graphiste.", en: "From mockup to code: a fast showcase site with anonymised case studies and a team page, in collaboration with a graphic designer." }
+family: "clients"
+order: 6
+kind: "client"
+year: 2026
+client: { fr: "Bureau d'ingénierie", en: "Engineering firm" }
+role: { fr: "Développement", en: "Development" }
+stack: ["Astro", "Tailwind", "TypeScript"]
+image:
+  src: "/media/site-vitrine-bureau-etudes/site-vitrine-bureau-etudes-1280.webp"
+  small: "/media/site-vitrine-bureau-etudes/site-vitrine-bureau-etudes-640.webp"
+  alt: { fr: "L'accueil, bureau d'études fictif", en: "The home page, fictional engineering firm" }
+  fit: "cover"
+  bg: "#eef2f5"
+loop: "/media/site-vitrine-bureau-etudes/loop.mp4"
+placeholderData: true
+video: true
+shots:
+  - image: "/media/site-vitrine-bureau-etudes/site-vitrine-bureau-etudes-1.webp"
+    video: "/media/site-vitrine-bureau-etudes/site-vitrine-bureau-etudes-1.mp4"
+    poster: "/media/site-vitrine-bureau-etudes/site-vitrine-bureau-etudes-1.webp"
+    thumb: "/media/site-vitrine-bureau-etudes/site-vitrine-bureau-etudes-1.webp"
+    alt: { fr: "L'accueil et les missions", en: "Home page and services" }
+  - image: "/media/site-vitrine-bureau-etudes/site-vitrine-bureau-etudes-2.webp"
+    video: "/media/site-vitrine-bureau-etudes/site-vitrine-bureau-etudes-2.mp4"
+    poster: "/media/site-vitrine-bureau-etudes/site-vitrine-bureau-etudes-2.webp"
+    thumb: "/media/site-vitrine-bureau-etudes/site-vitrine-bureau-etudes-2.webp"
+    alt: { fr: "Secteurs et étapes du projet", en: "Sectors and project steps" }
+  - image: "/media/site-vitrine-bureau-etudes/site-vitrine-bureau-etudes-3.webp"
+    video: "/media/site-vitrine-bureau-etudes/site-vitrine-bureau-etudes-3.mp4"
+    poster: "/media/site-vitrine-bureau-etudes/site-vitrine-bureau-etudes-3.webp"
+    thumb: "/media/site-vitrine-bureau-etudes/site-vitrine-bureau-etudes-3.webp"
+    alt: { fr: "Réalisations et équipe", en: "Projects and team" }
+  - image: "/media/site-vitrine-bureau-etudes/site-vitrine-bureau-etudes-2048.webp"
+    thumb: "/media/site-vitrine-bureau-etudes/site-vitrine-bureau-etudes-640.webp"
+    alt: { fr: "L'accueil, bureau d'études fictif", en: "The home page, fictional engineering firm" }

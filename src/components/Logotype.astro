@@ -1,0 +1,10 @@
+---
+// "SYROTNIK ADRIEN": the IK stands on a block of colour, a wireframe cube turns around it.
+interface Props { href: string }
+const { href } = Astro.props;
+---
+<header class="top">
+  <a class="logotype" href={href} aria-label="Syrotnik Adrien" data-tilt="6">
+    <span class="w1" aria-hidden="true"><span>Syrotn</span><span class="ikbox"><span class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="ik">ik</span></span></span><span class="w2" aria-hidden="true">&Lambda;drien</span>
+  </a>
+</header>

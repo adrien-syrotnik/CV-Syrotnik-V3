@@ -1,0 +1,52 @@
+# J6 mockup data (source of truth since 11/12/2026). Media paths are relative to public/.
+title: { fr: "Tech and Sorcery", en: "Tech and Sorcery" }
+summary: { fr: "Jeu VR de combat : sorts dessinés à la main et armes futuristes.", en: "VR combat game: hand-drawn spells and futuristic weapons." }
+description: { fr: "Inspiré de Blade and Sorcery. Projet de fin du parcours VR d'Unity Learn : shaders, effets VFX, IA, reconnaissance de gestes. 7 symboles et 8 combos de sorts.", en: "Inspired by Blade and Sorcery. Final project of Unity Learn's VR pathway: shaders, VFX, AI, gesture recognition. 7 symbols and 8 spell combos." }
+family: "jeux"
+order: 31
+kind: "xr"
+year: 2022
+role: { fr: "Conception et développement", en: "Design and development" }
+stack: ["Unity", "C#", "XR Toolkit", "VFX"]
+links:
+  repo: "https://github.com/adrien-syrotnik/Tech-and-Sorcery"
+  video: "https://www.youtube.com/watch?v=K_8HuKBucdA"
+  download: "https://www.mediafire.com/file/pfsdlqxk6u1ao3m/Tech_and_Sorcery.zip/file"
+image:
+  src: "/media/yt-tech-and-sorcery/tech-and-sorcery-best-1280.webp"
+  small: "/media/yt-tech-and-sorcery/tech-and-sorcery-best-1280-sm.webp"
+  alt: { fr: "Sort final", en: "Final spell" }
+  fit: "contain"
+  bg: "#645b5e"
+loop: "/media/yt-tech-and-sorcery/loop.mp4"
+video: true
+shots:
+  - image: "/media/yt-tech-and-sorcery/tech-and-sorcery-1.webp"
+    video: "/media/yt-tech-and-sorcery/tech-and-sorcery-1.mp4"
+    poster: "/media/yt-tech-and-sorcery/tech-and-sorcery-1.webp"
+    thumb: "/media/yt-tech-and-sorcery/tech-and-sorcery-1.webp"
+    alt: { fr: "Sort final", en: "Final spell" }
+  - image: "/media/yt-tech-and-sorcery/tech-and-sorcery-2.webp"
+    video: "/media/yt-tech-and-sorcery/tech-and-sorcery-2.mp4"
+    poster: "/media/yt-tech-and-sorcery/tech-and-sorcery-2.webp"
+    thumb: "/media/yt-tech-and-sorcery/tech-and-sorcery-2.webp"
+    alt: { fr: "Explosion au bazooka", en: "Bazooka blast" }
+  - image: "/media/yt-tech-and-sorcery/tech-and-sorcery-3.webp"
+    video: "/media/yt-tech-and-sorcery/tech-and-sorcery-3.mp4"
+    poster: "/media/yt-tech-and-sorcery/tech-and-sorcery-3.webp"
+    thumb: "/media/yt-tech-and-sorcery/tech-and-sorcery-3.webp"
+    alt: { fr: "Sabre laser contre un ennemi", en: "Laser sword against an enemy" }
+  - image: "/media/yt-tech-and-sorcery/tech-and-sorcery-4.webp"
+    video: "/media/yt-tech-and-sorcery/tech-and-sorcery-4.mp4"
+    poster: "/media/yt-tech-and-sorcery/tech-and-sorcery-4.webp"
+    thumb: "/media/yt-tech-and-sorcery/tech-and-sorcery-4.webp"
+    alt: { fr: "Sort face à la foule", en: "Spell against the crowd" }
+  - image: "/media/archive/tech-and-sorcery.webp"
+    thumb: "/media/archive/tech-and-sorcery.webp"
+    alt: { fr: "Visuel du jeu", en: "Game visual" }
+  - image: "/media/archive/tech-and-sorcery-1.webp"
+    thumb: "/media/archive/tech-and-sorcery-1.webp"
+    alt: { fr: "Un sort", en: "A spell" }
+  - image: "/media/archive/tech-and-sorcery-2.webp"
+    thumb: "/media/archive/tech-and-sorcery-2.webp"
+    alt: { fr: "Une arme", en: "A weapon" }

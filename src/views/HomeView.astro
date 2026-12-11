@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import Logotype from '../components/Logotype.astro';
+import Hero from '../components/home/Hero.astro';
+import Timeline from '../components/home/Timeline.astro';
+import Projects from '../components/home/Projects.astro';
+import Skills from '../components/home/Skills.astro';
+import Certificates from '../components/home/Certificates.astro';
+import Contact from '../components/home/Contact.astro';
+import type { Locale } from '../i18n/ui';
+import { homeUrl } from '../i18n/routes';
+import { profile } from '../data/profile';
+import { getAllProjects } from '../lib/projects';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const projects = await getAllProjects();
+const description =
+  locale === 'fr'
+    ? "CV et portfolio d'Adrien Syrotnik : applications web, outils IA et jeux vidéo."
+    : "Adrien Syrotnik's resume and portfolio: web applications, AI tools and video games.";
+---
+<Base locale={locale} title={profile.name + ' : ' + profile.title[locale]} description={description} alternates={homeUrl} home skipTo="apropos">
+  <main>
+    <Logotype href="#apropos" />
+    <Hero locale={locale} />
+    <Timeline locale={locale} />
+    <Projects locale={locale} projects={projects} />
+    <Skills locale={locale} projects={projects} />
+    <Certificates locale={locale} />
+    <Contact locale={locale} />
+  </main>
+  <!-- A project opened from this page: its real page, fetched and shown full screen over the gallery (overlay.ts). -->
+  <div class="page lt" id="page" role="dialog" aria-modal="true" aria-hidden="true"><div class="page-in" id="page-in"></div></div>
+</Base>
+<script>
+  import '../scripts/home';
+</script>

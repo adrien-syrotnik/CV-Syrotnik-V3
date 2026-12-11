@@ -1,0 +1,98 @@
+---
+// The projects: four intro cards (one per family), then the corridor (desktop, three.js) or the list.
+// Everything is in the HTML: the desktop list, the phone bands, and the corridor cards in a <template>.
+// The scripts only add behaviour; without them every card is a plain link to its project page.
+import ProjectCard from '../cards/ProjectCard.astro';
+import MobileCard from '../cards/MobileCard.astro';
+import Card3D from '../cards/Card3D.astro';
+import { FAMILIES, inFamily, leadOf, type Project } from '../../lib/projects';
+import { projectUrl } from '../../i18n/routes';
+import type { Locale } from '../../i18n/ui';
+import { useT } from '../../i18n/utils';
+import type { CorridorData } from '../../scripts/types';
+
+interface Props { locale: Locale; projects: Project[] }
+const { locale, projects } = Astro.props;
+const t = useT(locale);
+const fams = FAMILIES.map((F, fi) => ({ F, fi, items: inFamily(projects, F.id) }));
+const count = (n: number) => n + ' ' + t(n > 1 ? 'projects' : 'project');
+
+/** Year dividers of the desktop list. */
+function withYears(items: Project[]) {
+  const out: ({ year: number } | { p: Project })[] = [];
+  let year: number | null = null;
+  for (const p of items) {
+    if (p.data.year !== year) out.push({ year: (year = p.data.year) });
+    out.push({ p });
+  }
+  return out;
+}
+
+const data: CorridorData = {
+  fams: FAMILIES.map((F) => ({ id: F.id, n: F.n, title: F.title[locale] })),
+  projects: projects.map((p) => ({
+    slug: p.id,
+    fam: p.data.family,
+    year: p.data.year,
+    url: projectUrl(p.id, locale),
+    img: p.data.image.src,
+    imgSm: p.data.image.small ?? null,
+  })),
+  labels: { list: t('view.list'), g3d: t('view.3d') },
+};
+---
+<section class="projects" id="projets">
+  <div class="pintro lt" id="pintro">
+    <h2 class="sec-title">{t('section.projects')}</h2>
+    <div class="pi-grid" id="pi-grid">
+      {fams.map(({ F, fi, items }) => {
+        const p = leadOf(F, items);
+        return (
+          <a class={'pi fam-' + F.id} href={'#zone-' + (fi + 1)} data-zone={fi}>
+            <span class="pi-media" style={'--bg:' + p.data.image.bg}>
+              <img src={p.data.image.small ?? p.data.image.src} alt="" loading="lazy" draggable="false" width="640" height="400" />
+              {p.data.loop && <video muted loop playsinline preload="none" aria-hidden="true" data-src={p.data.loop}></video>}
+            </span>
+            <span class="pi-body"><small>{F.n}</small><b>{F.title[locale]}</b><em><i>{items.length}</i> {t('projects')}</em></span>
+          </a>
+        );
+      })}
+    </div>
+  </div>
+  <div class="runway" id="runway">
+    <div class="stage" id="stage">
+      <div class="stage-head">
+        <h2 aria-hidden="true">{t('section.projects')}</h2>
+        <p class="room-now" id="where" aria-live="polite"></p>
+        <button class="mode" id="mode" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h.01M3 18h.01M3 6h.01M8 12h13M8 18h13M8 6h13"/></svg><span id="mode-label">{t('view.3d')}</span></button>
+      </div>
+      <div class="g-view" id="g-view"></div>
+      <div class="g-hud"><nav class="mm" id="mm" aria-label={t('fam.map')}></nav></div>
+      <div class="plist lt" id="plist">
+        <div class="plist-desk">
+          {fams.map(({ F, fi, items }) => (
+            <section class={'fsec fam-' + F.id} id={'zone-' + (fi + 1)}>
+              <div class="fsec-head"><small>{F.n}</small><h3>{F.title[locale]}</h3></div>
+              <div class="frow">
+                {withYears(items).map((x) => ('year' in x ? <div class="yr"><span>{x.year}</span></div> : <ProjectCard project={x.p} locale={locale} list />))}
+              </div>
+            </section>
+          ))}
+        </div>
+        <div class="plist-mob">
+          <nav class="mtabs" aria-label={t('fam.aria')}>
+            {fams.map(({ F, fi }) => <a class={'fam-' + F.id} href={'#mzone-' + (fi + 1)} data-zone={fi}><i></i>{F.short[locale]}</a>)}
+          </nav>
+          {fams.map(({ F, fi, items }) => (
+            <section class={'msec fam-' + F.id} id={'mzone-' + (fi + 1)}>
+              <div class="msec-head"><small>{F.n}</small><h3>{F.title[locale]}</h3><span class="mcount"><b>1</b> / {items.length}</span></div>
+              <div class="mrow">{items.map((p) => <MobileCard project={p} locale={locale} />)}</div>
+            </section>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+  <template id="c3-tpl">{projects.map((p) => <Card3D project={p} locale={locale} />)}</template>
+  <script type="application/json" id="cv-data" set:html={JSON.stringify(data)} />
+</section>

@@ -1,0 +1,54 @@
+# J6 mockup data (source of truth since 11/12/2026). Media paths are relative to public/.
+title: { fr: "Mini-jeux Minecraft", en: "Minecraft mini-games" }
+summary: { fr: "Mini-jeux créés avec les command blocks et les datapacks.", en: "Mini-games built with command blocks and datapacks." }
+description: { fr: "Avec un ami, des mini-jeux inspirés de jeux connus (Smash, Mario Kart, Sheep Wars) dans Minecraft, sans aucun outil externe.", en: "With a friend, mini-games inspired by well-known games (Smash, Mario Kart, Sheep Wars) inside Minecraft, with no external tool." }
+family: "jeux"
+order: 35
+kind: "game"
+year: 2016
+role: { fr: "Créateur, avec un ami", en: "Creator, with a friend" }
+stack: ["Minecraft", "Command blocks", "Datapacks"]
+links:
+  video: "https://www.youtube.com/watch?v=wZZJa_QlNus"
+image:
+  src: "/media/yt-minecraft-modding/minecraft-modding-best-1280.webp"
+  small: "/media/yt-minecraft-modding/minecraft-modding-best-1280-sm.webp"
+  alt: { fr: "Super Smash Licence : combat", en: "Super Smash Licence: fight" }
+  fit: "cover"
+  bg: "#808ba0"
+loop: "/media/yt-minecraft-modding/loop.mp4"
+video: true
+shots:
+  - image: "/media/yt-minecraft-modding/ssl-1.webp"
+    video: "/media/yt-minecraft-modding/ssl-1.mp4"
+    poster: "/media/yt-minecraft-modding/ssl-1.webp"
+    thumb: "/media/yt-minecraft-modding/ssl-1.webp"
+    alt: { fr: "Super Smash Licence : combat", en: "Super Smash Licence: fight" }
+  - image: "/media/yt-minecraft-modding/ssl-2.webp"
+    video: "/media/yt-minecraft-modding/ssl-2.mp4"
+    poster: "/media/yt-minecraft-modding/ssl-2.webp"
+    thumb: "/media/yt-minecraft-modding/ssl-2.webp"
+    alt: { fr: "Super Smash Licence : combat", en: "Super Smash Licence: fight" }
+  - image: "/media/yt-minecraft-modding/ssl-3.webp"
+    video: "/media/yt-minecraft-modding/ssl-3.mp4"
+    poster: "/media/yt-minecraft-modding/ssl-3.webp"
+    thumb: "/media/yt-minecraft-modding/ssl-3.webp"
+    alt: { fr: "Super Smash Licence : combat", en: "Super Smash Licence: fight" }
+  - image: "/media/yt-minecraft-modding/mariokart-1.webp"
+    video: "/media/yt-minecraft-modding/mariokart-1.mp4"
+    poster: "/media/yt-minecraft-modding/mariokart-1.webp"
+    thumb: "/media/yt-minecraft-modding/mariokart-1.webp"
+    alt: { fr: "Mario Kart : choix du circuit", en: "Mario Kart: track selection" }
+  - image: "/media/yt-minecraft-modding/mariokart-2.webp"
+    video: "/media/yt-minecraft-modding/mariokart-2.mp4"
+    poster: "/media/yt-minecraft-modding/mariokart-2.webp"
+    thumb: "/media/yt-minecraft-modding/mariokart-2.webp"
+    alt: { fr: "Mario Kart : départ", en: "Mario Kart: start" }
+  - image: "/media/yt-minecraft-modding/mariokart-3.webp"
+    video: "/media/yt-minecraft-modding/mariokart-3.mp4"
+    poster: "/media/yt-minecraft-modding/mariokart-3.webp"
+    thumb: "/media/yt-minecraft-modding/mariokart-3.webp"
+    alt: { fr: "Mario Kart : feux de départ", en: "Mario Kart: starting lights" }
+  - image: "/media/archive/minecraft-modding.webp"
+    thumb: "/media/archive/minecraft-modding.webp"
+    alt: { fr: "Mini-jeu Sheep Wars", en: "Sheep Wars mini-game" }

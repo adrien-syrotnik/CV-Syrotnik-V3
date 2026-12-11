@@ -1,0 +1,27 @@
+# J6 mockup data (source of truth since 11/12/2026). Media paths are relative to public/.
+title: { fr: "Sport Dehors", en: "Sport Dehors" }
+summary: { fr: "Application mobile pour trouver des terrains de sport en extérieur.", en: "Mobile app to find outdoor sports grounds." }
+description: { fr: "POC en équipe de trois : géolocalisation et données ouvertes de l'État, sur Android et iOS avec un seul code.", en: "Team POC of three: geolocation and open government data, on Android and iOS from a single codebase." }
+family: "autres"
+order: 36
+kind: "school"
+year: 2024
+role: { fr: "Développeur, équipe de 3", en: "Developer, team of 3" }
+stack: ["React Native", "Open data API"]
+image:
+  src: "/media/archive/sport-dehors.webp"
+  small: "/media/archive/sport-dehors-sm.webp"
+  alt: { fr: "Logo de l'application", en: "App logo" }
+  fit: "contain"
+  bg: "#f3fbfd"
+video: false
+shots:
+  - image: "/media/archive/sport-dehors.webp"
+    thumb: "/media/archive/sport-dehors.webp"
+    alt: { fr: "Logo de l'application", en: "App logo" }
+  - image: "/media/archive/sport-dehors-1.webp"
+    thumb: "/media/archive/sport-dehors-1.webp"
+    alt: { fr: "Écran de l'application", en: "App screen" }
+  - image: "/media/archive/sport-dehors-2.webp"
+    thumb: "/media/archive/sport-dehors-2.webp"
+    alt: { fr: "Écran de l'application", en: "App screen" }

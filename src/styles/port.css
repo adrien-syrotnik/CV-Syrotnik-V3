@@ -1,0 +1,18 @@
+/* Additions of the Astro port (not in the mockup). */
+
+/* The desktop list and the phone bands are both server-rendered: CSS shows one of them. */
+.plist-mob{display:none}
+@media (max-width:900px){.plist-desk{display:none}.plist-mob{display:block}}
+
+/* A project page reached by its own URL: the same page as the overlay of the home page, in the flow. */
+.page.solo{position:relative;inset:auto;z-index:1;margin-left:var(--rail);min-height:100vh;min-height:100dvh;overflow:visible;overscroll-behavior:auto;visibility:visible;clip-path:none}
+
+/* links that look like the buttons they replace */
+.pc,.pi,.mini,.ib,.pg-back,.mtabs a,.sk-info .who a{cursor:pointer}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* 404 */
+.nf{min-height:70vh;display:grid;place-items:center;text-align:center;padding:60px 0}
+.nf h1{font-size:clamp(2rem,4vw,3rem);letter-spacing:-.04em}
+.nf p{color:var(--muted);margin-top:12px}
+.nf .cta-row{justify-content:center}

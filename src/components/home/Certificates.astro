@@ -1,0 +1,28 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import type { Locale } from '../../i18n/ui';
+import { useT, formatMonth } from '../../i18n/utils';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = useT(locale);
+const all = await getCollection('certificates');
+const cards = all.filter((c) => c.data.badge);
+const lines = all.filter((c) => !c.data.badge);
+---
+<section class="sec wrap" id="certificats">
+  <h2 class="sec-title">{t('section.certificates')}</h2>
+  <div class="certs">
+    {cards.map(({ data: c }) => (
+      <a class="rv" href={c.url} target="_blank" rel="noopener">
+        {c.badge && <Image src={c.badge} alt="" width={264} height={264} loading="lazy" />}
+        <b>{c.name}</b>
+        <span>{c.issuer}{c.date ? ', ' + formatMonth(c.date) : ''}</span>
+      </a>
+    ))}
+  </div>
+  <p class="certs-more">
+    {lines.map(({ data: c }) => (c.url ? <a href={c.url} target="_blank" rel="noopener">{c.label ?? c.name}</a> : <span>{c.label ?? c.name}</span>))}
+  </p>
+</section>

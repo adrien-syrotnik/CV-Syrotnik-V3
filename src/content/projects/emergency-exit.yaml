@@ -1,0 +1,42 @@
+# J6 mockup data (source of truth since 11/12/2026). Media paths are relative to public/.
+title: { fr: "Emergency Exit", en: "Emergency Exit" }
+summary: { fr: "Mon premier jeu complet, projet de terminale en binôme.", en: "My first complete game, a high-school final project made in pairs." }
+description: { fr: "Réalisé avec Arthur J. en Processing pour l'épreuve d'informatique du bac (ISN), de A à Z.", en: "Made with Arthur J. in Processing for the computer science exam of the baccalaureate (ISN), from A to Z." }
+family: "jeux"
+order: 34
+kind: "school"
+year: 2019
+role: { fr: "Développeur, binôme", en: "Developer, pair" }
+stack: ["Processing", "Java"]
+links:
+  download: "/dl/Emergency%20Exit%20by%20Aidia%20Info.zip"
+image:
+  src: "/media/emergency-exit/emergency-exit-best-1280.webp"
+  small: "/media/emergency-exit/emergency-exit-best-640.webp"
+  alt: { fr: "Un niveau du jeu", en: "A game level" }
+  fit: "contain"
+  bg: "#545253"
+loop: "/media/emergency-exit/loop.mp4"
+video: true
+shots:
+  - image: "/media/emergency-exit/emergency-exit-1.webp"
+    video: "/media/emergency-exit/emergency-exit-1.mp4"
+    poster: "/media/emergency-exit/emergency-exit-1.webp"
+    thumb: "/media/emergency-exit/emergency-exit-1.webp"
+    alt: { fr: "Salle 1 : la clé", en: "Room 1: the key" }
+  - image: "/media/emergency-exit/emergency-exit-2.webp"
+    video: "/media/emergency-exit/emergency-exit-2.mp4"
+    poster: "/media/emergency-exit/emergency-exit-2.webp"
+    thumb: "/media/emergency-exit/emergency-exit-2.webp"
+    alt: { fr: "Salle 1 : le cube et le levier", en: "Room 1: the cube and the lever" }
+  - image: "/media/emergency-exit/emergency-exit-3.webp"
+    video: "/media/emergency-exit/emergency-exit-3.mp4"
+    poster: "/media/emergency-exit/emergency-exit-3.webp"
+    thumb: "/media/emergency-exit/emergency-exit-3.webp"
+    alt: { fr: "Salle 2 : tourelles et lasers", en: "Room 2: turrets and lasers" }
+  - image: "/media/emergency-exit/emergency-exit-best-1280.webp"
+    thumb: "/media/emergency-exit/emergency-exit-best-640.webp"
+    alt: { fr: "Un niveau du jeu", en: "A game level" }
+  - image: "/media/archive/emergency-exit-1.webp"
+    thumb: "/media/archive/emergency-exit-1.webp"
+    alt: { fr: "Écran d'introduction", en: "Intro screen" }

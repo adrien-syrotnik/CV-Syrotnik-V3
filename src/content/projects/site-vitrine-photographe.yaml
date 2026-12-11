@@ -1,0 +1,39 @@
+# J6 mockup data (source of truth since 11/12/2026). Media paths are relative to public/.
+title: { fr: "Portfolio d'un photographe", en: "Photographer portfolio" }
+summary: { fr: "Site portfolio offert pour montrer un travail photo à des clients.", en: "A free portfolio site to show photographic work to clients." }
+description: { fr: "Un site simple et rapide, pensé pour mettre les images en avant.", en: "A simple, fast site designed to put the images first." }
+family: "clients"
+order: 7
+kind: "client"
+year: 2026
+client: { fr: "Photographe", en: "Photographer" }
+role: { fr: "Conception et développement", en: "Design and development" }
+stack: ["Web"]
+image:
+  src: "/media/site-vitrine-photographe/site-vitrine-photographe-1280.webp"
+  small: "/media/site-vitrine-photographe/site-vitrine-photographe-640.webp"
+  alt: { fr: "L'accueil, photographe fictif et photos libres", en: "The home page, fictional photographer and free photos" }
+  fit: "cover"
+  bg: "#14110f"
+loop: "/media/site-vitrine-photographe/loop.mp4"
+placeholderData: true
+video: true
+shots:
+  - image: "/media/site-vitrine-photographe/site-vitrine-photographe-1.webp"
+    video: "/media/site-vitrine-photographe/site-vitrine-photographe-1.mp4"
+    poster: "/media/site-vitrine-photographe/site-vitrine-photographe-1.webp"
+    thumb: "/media/site-vitrine-photographe/site-vitrine-photographe-1.webp"
+    alt: { fr: "L'accueil", en: "The home page" }
+  - image: "/media/site-vitrine-photographe/site-vitrine-photographe-2.webp"
+    video: "/media/site-vitrine-photographe/site-vitrine-photographe-2.mp4"
+    poster: "/media/site-vitrine-photographe/site-vitrine-photographe-2.webp"
+    thumb: "/media/site-vitrine-photographe/site-vitrine-photographe-2.webp"
+    alt: { fr: "La galerie du portfolio", en: "The portfolio gallery" }
+  - image: "/media/site-vitrine-photographe/site-vitrine-photographe-3.webp"
+    video: "/media/site-vitrine-photographe/site-vitrine-photographe-3.mp4"
+    poster: "/media/site-vitrine-photographe/site-vitrine-photographe-3.webp"
+    thumb: "/media/site-vitrine-photographe/site-vitrine-photographe-3.webp"
+    alt: { fr: "Une page projet et la visionneuse", en: "A project page and the viewer" }
+  - image: "/media/site-vitrine-photographe/site-vitrine-photographe-2048.webp"
+    thumb: "/media/site-vitrine-photographe/site-vitrine-photographe-640.webp"
+    alt: { fr: "L'accueil, photographe fictif et photos libres", en: "The home page, fictional photographer and free photos" }

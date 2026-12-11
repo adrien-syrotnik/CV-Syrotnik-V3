@@ -1,0 +1,26 @@
+# J6 mockup data (source of truth since 11/12/2026). Media paths are relative to public/.
+title: { fr: "Portail de validation vidéo", en: "Video review portal" }
+summary: { fr: "Les clients suivent leur projet et valident les vidéos image par image.", en: "Clients follow their project and review videos frame by frame." }
+description: { fr: "Un portail où un studio de motion design partage ses livrables : lecteur vidéo, commentaires horodatés, statuts de validation et échanges avec l'équipe.", en: "A portal where a motion design studio shares its deliverables: video player, timestamped comments, review statuses and exchanges with the team." }
+family: "clients"
+order: 2
+kind: "client"
+year: 2026
+client: { fr: "Studio de motion design", en: "Motion design studio" }
+role: { fr: "Conception et développement", en: "Design and development" }
+stack: ["Next.js", "React", "PostgreSQL", "S3", "Playwright", "Docker"]
+image:
+  src: "/media/portail-video/card.webp"
+  small: "/media/portail-video/card-sm.webp"
+  alt: { fr: "Écran refait avec des données fictives", en: "Screen rebuilt with placeholder data" }
+  fit: "cover"
+  bg: "#0b1424"
+loop: "/media/portail-video/loop.mp4"
+placeholderData: true
+video: true
+shots:
+  - image: "/media/portail-video/full.webp"
+    video: "/media/portail-video/video.mp4"
+    poster: "/media/portail-video/poster.webp"
+    thumb: "/media/portail-video/card.webp"
+    alt: { fr: "Écran refait avec des données fictives", en: "Screen rebuilt with placeholder data" }

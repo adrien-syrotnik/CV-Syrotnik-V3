@@ -1,0 +1,7 @@
+---
+import { iconSvg, STACK_ICON } from '../data/icons';
+interface Props { stack: string[]; max?: number }
+const { stack, max } = Astro.props;
+const list = max ? stack.slice(0, max) : stack;
+---
+<span class="chips">{list.map((s) => <span class="chip"><Fragment set:html={STACK_ICON[s] ? iconSvg(STACK_ICON[s]) : ''} />{s}</span>)}{max && stack.length > max && <span class="chip">+{stack.length - max}</span>}</span>

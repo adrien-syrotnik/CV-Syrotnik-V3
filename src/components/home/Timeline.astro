@@ -1,0 +1,35 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import type { Locale } from '../../i18n/ui';
+import { useT, tr, formatMonth } from '../../i18n/utils';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = useT(locale);
+const items = await getCollection('timeline'); // file order = display order
+const sep = locale === 'fr' ? ' : ' : ': ';
+---
+<section class="sec wrap" id="parcours">
+  <h2 class="sec-title">{t('section.experience')}</h2>
+  <ol class="tl">
+    {items.map(({ data: e }) => (
+      <li class={(e.current ? 'now ' : '') + 'rv'}>
+        <details open={e.current}>
+          <summary>
+            <span class="logo"><Image src={e.logo} alt="" width={76} height={76} /></span>
+            <span>
+              <span class="date">{e.end ? formatMonth(e.start) + ' → ' + formatMonth(e.end) : <><span>{formatMonth(e.start)}</span> → <span>{t('period.now')}</span></>}</span>
+              <span class="what"><b>{tr(e.org, locale)}</b>{sep}<span>{e.role[locale]}</span></span>
+            </span>
+            <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="more">
+            {e.details.map((d) => <p>{d[locale]}</p>)}
+            {e.projectsLink && <p><a href="#projets">{t('projects.see')}</a></p>}
+          </div>
+        </details>
+      </li>
+    ))}
+  </ol>
+</section>

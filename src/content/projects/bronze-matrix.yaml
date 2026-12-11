@@ -1,0 +1,27 @@
+# J6 mockup data (source of truth since 11/12/2026). Media paths are relative to public/.
+title: { fr: "Bronze Matrix", en: "Bronze Matrix" }
+summary: { fr: "Réalité augmentée sur un moule en bronze vieux de 2000 ans.", en: "Augmented reality on a 2000-year-old bronze mould." }
+description: { fr: "Travail de recherche sur la réalité étendue au service du patrimoine : les animaux gravés prennent vie en 3D au-dessus de la pièce.", en: "Research work on extended reality for heritage: the engraved animals come to life in 3D above the piece." }
+family: "autres"
+order: 38
+kind: "xr"
+year: 2022
+role: { fr: "Stagiaire, recherche", en: "Intern, research" }
+stack: ["Unity", "Vuforia", "Blender", "AR"]
+image:
+  src: "/media/archive/bronze-matrix.webp"
+  small: "/media/archive/bronze-matrix-sm.webp"
+  alt: { fr: "Aperçu de l'application", en: "Application preview" }
+  fit: "contain"
+  bg: "#95938b"
+video: false
+shots:
+  - image: "/media/archive/bronze-matrix.webp"
+    thumb: "/media/archive/bronze-matrix.webp"
+    alt: { fr: "Aperçu de l'application", en: "Application preview" }
+  - image: "/media/archive/bronze-matrix-1.webp"
+    thumb: "/media/archive/bronze-matrix-1.webp"
+    alt: { fr: "Application en action", en: "Application in use" }
+  - image: "/media/archive/bronze-matrix-2.webp"
+    thumb: "/media/archive/bronze-matrix-2.webp"
+    alt: { fr: "Application en action", en: "Application in use" }

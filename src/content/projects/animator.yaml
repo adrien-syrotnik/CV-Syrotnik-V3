@@ -1,0 +1,23 @@
+# J6 mockup data (source of truth since 11/12/2026). Media paths are relative to public/.
+title: { fr: "Animator", en: "Animator" }
+summary: { fr: "Un logiciel pour créer des animations simplement.", en: "Software to create animations easily." }
+description: { fr: "Je voulais animer de petites idées sans prise de tête : j'ai fait mon propre outil.", en: "I wanted to animate small ideas without fuss, so I built my own tool." }
+family: "soft"
+order: 18
+kind: "personal"
+year: 2020
+role: { fr: "Conception et développement", en: "Design and development" }
+stack: ["Processing", "Java"]
+links:
+  download: "/dl/Animator%20by%20Adrien%20Syrotnik.zip"
+image:
+  src: "/media/archive/animator.webp"
+  small: "/media/archive/animator-sm.webp"
+  alt: { fr: "Aperçu du logiciel", en: "Software preview" }
+  fit: "cover"
+  bg: "#fdfdfd"
+video: false
+shots:
+  - image: "/media/archive/animator.webp"
+    thumb: "/media/archive/animator.webp"
+    alt: { fr: "Aperçu du logiciel", en: "Software preview" }

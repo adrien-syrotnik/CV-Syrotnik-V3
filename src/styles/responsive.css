@@ -1,0 +1,135 @@
+/* Breakpoints of the desktop layout (1250, 1099, 900 px).
+   Ported from the validated J6 mockup (maquettes-v6/J6.html). Global on purpose: the corridor clones
+   its cards into the three.js scene, outside any component scope. */
+@media (max-width:1250px){
+  .g-hint{display:none}
+}
+@media (max-width:1099px){
+  .stage-head{padding-inline:20px}
+  .plist{padding-inline:20px}
+}
+@media (max-width:900px){
+  :root{--rail:0px;--dock:0px;--bar:70px}
+  main,footer{padding-bottom:var(--bar)}
+  .rail{left:8px;right:8px;top:auto;bottom:calc(8px + env(safe-area-inset-bottom,0px));transform:none;flex-direction:row;align-items:center;gap:0;padding:6px 6px;border-radius:20px}
+  .rail.tuck:not(:hover):not(:focus-within){opacity:1;padding-block:6px}
+  .rail-top{display:none}
+  .rail nav{flex-direction:row;flex:1;justify-content:space-around;gap:0}
+  .rail nav a{width:42px;height:42px;border-radius:12px}
+  .rail nav a:hover{transform:none}
+  .rail nav a span,.rail nav a[data-sec="certificats"]{display:none}
+  .rail-more{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:12px;color:var(--muted)}
+  .rail-more svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .rail-more .x,.rail.open .rail-more .dots{display:none}
+  .rail.open .rail-more .x{display:block}
+  /* the sheet: the same element, opened upwards */
+  .rail.open{flex-direction:column;align-items:stretch;gap:12px;padding:16px 14px 12px;border-radius:22px}
+  .rail.open .rail-top,.rail.tuck.open .rail-top{display:flex;flex-direction:row;justify-content:flex-start;gap:14px;max-height:none;opacity:1;padding:0 52px 12px 4px;border-bottom:1px solid var(--line)}
+  .rail.open nav{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .rail.open nav a,.rail.open nav a[data-sec="certificats"]{display:flex;justify-content:flex-start;gap:10px;width:auto;height:46px;padding:0 12px}
+  .rail.open nav a span{display:inline;position:static;opacity:1;transform:none;background:none;border:0;padding:0;font-size:.9rem;color:inherit}
+  .rail.open .rail-more{position:absolute;right:10px;top:8px}
+  .skip:focus{left:12px}
+  .wrap{width:calc(100% - 32px)}
+  .sec{padding:60px 0}
+  .sec-title{margin-bottom:36px}
+  .top{padding-top:34px}
+  .logotype{flex-direction:column;gap:.28em;letter-spacing:.24em;font-size:1.5rem}
+  .ik{padding-left:.24em}
+  .logotype .w2{margin-left:0}
+  .hero{grid-template-columns:1fr;gap:30px;padding-top:34px;text-align:center}
+  .portrait{width:min(210px,62%);margin-inline:auto}
+  .intro{margin-inline:auto}
+  .seeking{justify-content:center}
+  .seeking::before{display:none}
+  .cta-row{justify-content:center}
+  .socials{gap:18px 22px;padding-top:34px}
+  .socials i{width:52px;height:52px}
+  .tl::before{left:8px}
+  .tl li,.tl li:nth-child(odd){width:auto;margin-left:30px}
+  .tl li + li{margin-top:14px}
+  .tl li::before,.tl li:nth-child(even)::before{left:-22px;right:auto;width:22px}
+  .tl li::after,.tl li:nth-child(odd)::after,.tl li:nth-child(even)::after{left:-28px;right:auto}
+  .tl li details,.tl li:nth-child(even) details,.tl li details:hover,.tl li details[open]{transform:none}
+  .tl summary{grid-template-columns:40px 1fr 16px;gap:12px;padding:12px 14px}
+  .tl .logo{width:40px;height:40px}
+  .tl .more{padding:0 14px 14px 14px}
+  .stage-head{grid-template-columns:1fr;justify-items:center;gap:8px;padding:10px 16px 0}
+  html.g3d .g-hud{padding:22px 14px calc(var(--bar) + 12px);gap:0}
+  .mm{gap:4px}
+  .mm-name{font-size:.72rem;gap:4px;padding-bottom:6px}
+  .mm-name b{font-size:.64rem}
+  .mm-years{display:none}
+  .mm-cur{top:calc(.72rem * 1.6 + 6px - 4px)}
+  .page{padding-bottom:var(--bar)}
+  .mode{grid-column:1}
+  .stage-head h2{font-size:1.7rem}
+  .stage-head h2::before{content:"";width:26px;height:1px;background:var(--gold)}
+  .hero h1{font-size:1.62rem;text-wrap:balance}
+  /* each room becomes a band of cards to swipe, still turned in 3D */
+  .plist{padding:0 0 20px}
+  .fsec{margin:26px 10px 0;padding:20px 0 14px;border-radius:18px}
+  .fsec-head,.fsec-sub{padding-inline:16px}
+  .fsec-head h3{font-size:1.35rem;flex-basis:100%;order:2}
+  .fsec-head em{order:1}
+  .fsec-sub{font-size:.86rem}
+  .frow{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 16px 16px;margin-top:6px;perspective:900px;scrollbar-width:none}
+  .frow::-webkit-scrollbar{display:none}
+  .frow .yr{flex:none;flex-direction:row;justify-content:center;align-items:center;gap:10px;width:34px;margin:0;font-size:1.15rem;writing-mode:vertical-rl;transform:rotate(180deg);border-left:1px solid rgb(var(--fam-rgb) / .4)}
+  .frow .yr small{font-size:.66rem}
+  .frow .pc{flex:none;width:min(248px,70vw);scroll-snap-align:center;transform-origin:center}
+  .frow .pc-body{padding:11px 14px 13px}
+  .frow .pc-title{font-size:1rem}
+  .frow .pc-sum{font-size:.82rem;-webkit-line-clamp:3;min-height:3.56em}
+  .frow .pc-stack{font-size:.72rem}
+  @supports (animation-timeline:view()){
+    .frow .pc{animation:swipe-tilt linear both;animation-timeline:view(inline)}
+  }
+  .fsec-more{display:flex;align-items:center;gap:8px;padding:0 16px;font-size:.76rem;color:var(--dim)}
+  .fsec-more svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .sec-title + .sk-bar{margin-top:-14px}
+  .sk-bar{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;margin:-14px -16px 14px;padding:2px 16px 6px;scrollbar-width:none}
+  .sk-bar::-webkit-scrollbar{display:none}
+  .sk-bar button{flex:none;font-size:.8rem;padding:7px 13px}
+  .sk-bar .sk-mode{margin-left:6px}
+  html.sky-on .sk-bar{justify-content:flex-start}
+  .sky{-webkit-mask-image:linear-gradient(to bottom,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 4%,#000 96%,transparent)}
+  /* the details of a tapped logo stay in sight, just above the bar */
+  .sk-info{position:sticky;bottom:calc(var(--bar) + 10px);z-index:5;min-height:0;margin-top:10px;padding:12px 14px;border-radius:16px;font-size:.88rem}
+  .sk-info:not(:empty){background:color-mix(in oklab,var(--surface-alt,var(--card)) 92%,transparent);border:1px solid var(--line-strong);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 14px 36px rgb(2 6 16 / .35)}
+  .sk-info:empty{padding:0;margin:0}
+  .sk-mains{grid-template-columns:1fr 1fr;gap:10px}
+  .sk-mains li{padding:16px 8px 14px;font-size:.9rem;border-radius:15px}
+  .sk-mains li:last-child:nth-child(odd){grid-column:1/-1}
+  .sk-mains svg{width:36px;height:36px}
+  .sk-groups{grid-template-columns:1fr;gap:22px}
+  .certs{grid-template-columns:1fr 1fr;gap:26px 14px}
+  .certs img{width:104px;height:104px}
+  .contact-links{gap:18px}
+  .pg-bar{grid-template-columns:auto 1fr auto;padding:8px 10px;gap:8px}
+  .pg-back span{display:none}
+  .pg-back{padding:9px 10px}
+  .pg-url{font-size:.74rem;padding:7px 11px}
+  .pg-url .host{display:none}
+  .pg-nav span{display:none}
+  .pg{width:calc(100% - 28px);padding:18px 0 50px}
+  .pg-top,.pg-body{grid-template-columns:1fr;gap:26px}
+  .pg-info{order:-1}
+  .pg-body{margin-top:30px;padding-top:26px}
+  .m-poster .big{width:68px;height:68px;margin-bottom:12px}
+  .m-poster .big svg{width:26px;height:26px}
+  .m-poster b{font-size:1.15rem}
+  .m-poster small{font-size:.78rem;padding-inline:14px}
+  .m-foot{flex-direction:column;align-items:flex-start}
+  .versions{grid-template-columns:1fr}
+  .ver + .ver::before{left:50%;top:-17px;width:1px;height:16px}
+}
+@keyframes swipe-tilt{from{transform:rotateY(-34deg) scale(.9)}50%{transform:none}to{transform:rotateY(34deg) scale(.9)}}
+@media (min-width:901px){.fsec-more{display:none}}
+@media (max-width:759px){.sky{height:1180px;margin-inline:-16px}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .cube,.btn-cta,.btn-cta::before{animation:none}
+  .flip,.page.anim,.page-in{transition:none}
+  .frow .pc{animation:none !important}
+}

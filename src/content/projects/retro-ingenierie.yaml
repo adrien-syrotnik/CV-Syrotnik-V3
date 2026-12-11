@@ -1,0 +1,39 @@
+# J6 mockup data (source of truth since 11/12/2026). Media paths are relative to public/.
+title: { fr: "Rétro-ingénierie de jeux", en: "Game reverse engineering" }
+summary: { fr: "Décompiler de vieux jeux pour les faire tourner sur des machines modernes.", en: "Decompiling old games to run them on modern machines." }
+description: { fr: "Analyse du code machine, recompilation et vérification contre l'original, navigateur compris. Le joueur fournit sa propre copie : je ne montre ni jeu ni fichier extrait.", en: "Machine code analysis, recompilation and checking against the original, browsers included. The player brings their own copy: I show no game and no extracted file." }
+family: "jeux"
+order: 24
+kind: "learning"
+year: 2026
+ongoing: true
+role: { fr: "Projet d'apprentissage", en: "Learning project" }
+stack: ["Ghidra", "C", "Rust", "WebAssembly", "ARM / x86"]
+image:
+  src: "/media/retro-ingenierie/retro-ingenierie-1280.webp"
+  small: "/media/retro-ingenierie/retro-ingenierie-640.webp"
+  alt: { fr: "Assembleur ARM et C côte à côte", en: "ARM assembly and C side by side" }
+  fit: "cover"
+  bg: "#070b12"
+loop: "/media/retro-ingenierie/loop.mp4"
+placeholderData: true
+video: true
+shots:
+  - image: "/media/retro-ingenierie/retro-ingenierie-1.webp"
+    video: "/media/retro-ingenierie/retro-ingenierie-1.mp4"
+    poster: "/media/retro-ingenierie/retro-ingenierie-1.webp"
+    thumb: "/media/retro-ingenierie/retro-ingenierie-1.webp"
+    alt: { fr: "Banc d'oracle : tests et couverture", en: "Oracle bench: tests and coverage" }
+  - image: "/media/retro-ingenierie/retro-ingenierie-2.webp"
+    video: "/media/retro-ingenierie/retro-ingenierie-2.mp4"
+    poster: "/media/retro-ingenierie/retro-ingenierie-2.webp"
+    thumb: "/media/retro-ingenierie/retro-ingenierie-2.webp"
+    alt: { fr: "Assembleur ARM et C décompilé", en: "ARM assembly and decompiled C" }
+  - image: "/media/retro-ingenierie/retro-ingenierie-3.webp"
+    video: "/media/retro-ingenierie/retro-ingenierie-3.mp4"
+    poster: "/media/retro-ingenierie/retro-ingenierie-3.webp"
+    thumb: "/media/retro-ingenierie/retro-ingenierie-3.webp"
+    alt: { fr: "Du binaire au navigateur", en: "From binary to browser" }
+  - image: "/media/retro-ingenierie/retro-ingenierie-2048.webp"
+    thumb: "/media/retro-ingenierie/retro-ingenierie-640.webp"
+    alt: { fr: "Assembleur ARM et C côte à côte", en: "ARM assembly and C side by side" }

@@ -1,0 +1,24 @@
+# J6 mockup data (source of truth since 11/12/2026). Media paths are relative to public/.
+title: { fr: "Dashboard Sinortica", en: "Sinortica dashboard" }
+summary: { fr: "Mon outil de gestion : clients, devis, factures, dépenses, cahiers de recette.", en: "My back office: clients, quotes, invoices, expenses, acceptance checklists." }
+description: { fr: "Dix modules pour piloter mon activité, reliés à mon assistant. Plus de 300 tests automatiques.", en: "Ten modules to run my business, connected to my assistant. Over 300 automated tests." }
+family: "soft"
+order: 12
+kind: "tool"
+year: 2026
+role: { fr: "Conception et développement", en: "Design and development" }
+stack: ["Next.js", "React", "TypeScript", "PostgreSQL", "Stripe", "Docker"]
+image:
+  src: "/media/dashboard/card.webp"
+  small: "/media/dashboard/card-sm.webp"
+  alt: { fr: "Écran refait avec des données fictives", en: "Screen rebuilt with placeholder data" }
+  fit: "cover"
+  bg: "#0b1424"
+loop: "/media/dashboard/loop.mp4"
+video: true
+shots:
+  - image: "/media/dashboard/full.webp"
+    video: "/media/dashboard/video.mp4"
+    poster: "/media/dashboard/poster.webp"
+    thumb: "/media/dashboard/card.webp"
+    alt: { fr: "Écran refait avec des données fictives", en: "Screen rebuilt with placeholder data" }

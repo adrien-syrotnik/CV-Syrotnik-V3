@@ -1,0 +1,35 @@
+# Certificates. With a badge: shown as a card; without: one line under the cards (label).
+- id: unity-mobile-ar
+  name: Unity Mobile AR Development
+  issuer: Unity Technologies
+  date: "2023-05"
+  url: https://www.credly.com/badges/b441371d-a151-4963-94f5-566f7138ab13
+  badge: ../assets/certs/unity-mobile-ar.webp
+- id: unity-vr
+  name: Unity VR Development Pathway
+  issuer: Unity Technologies
+  date: "2022-09"
+  url: https://www.credly.com/earner/earned/badge/602a2609-c0ba-44fc-a306-e95230e2a6de
+  badge: ../assets/certs/unity-vr.webp
+- id: unity-junior-programmer
+  name: Unity Junior Programmer
+  issuer: Unity Technologies
+  date: "2022-06"
+  url: https://www.credly.com/badges/a62c57ac-0c47-4a09-9b56-d9ab5755bf1f
+  badge: ../assets/certs/unity-junior-programmer.webp
+- id: unity-essentials
+  name: Unity Essentials Pathway
+  issuer: Unity Technologies
+  date: "2022-06"
+  url: https://www.credly.com/badges/60cdb612-a4d8-4df4-bb51-38b67eb8f099
+  badge: ../assets/certs/unity-essentials.webp
+- id: cisco-ccna-itn
+  name: "CCNA: Introduction to Networks"
+  issuer: Cisco
+  label: "Cisco CCNA: Introduction to Networks"
+- id: udemy-2d-mobile
+  name: The Ultimate Guide to 2D Mobile Game Development with Unity
+  issuer: Udemy
+  date: "2021-01"
+  url: https://www.udemy.com/certificate/UC-c7dbdc91-45f4-41bc-893e-3a75f437ebe1/
+  label: "Udemy: 2D Mobile Game Development with Unity (01/2021)"

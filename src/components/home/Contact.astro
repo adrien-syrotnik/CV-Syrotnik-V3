@@ -1,0 +1,20 @@
+---
+import type { Locale } from '../../i18n/ui';
+import { useT } from '../../i18n/utils';
+import { cvPdf } from '../../i18n/routes';
+import { profile } from '../../data/profile';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = useT(locale);
+---
+<section class="sec wrap contact" id="contact">
+  <h2 class="sec-title">{t('section.contact')}</h2>
+  <p class="where">{profile.location[locale]}</p>
+  <a class="mail" href={'mailto:' + profile.email}>{profile.email}</a>
+  <div class="cta-row">
+    <a class="btn btn-cta" href={cvPdf.fr} download hreflang="fr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg><span>{t('cv.fr')}</span></a>
+    <a class="btn btn-2" href={cvPdf.en} download hreflang="en"><span>{t('cv.en')}</span></a>
+  </div>
+  <p class="contact-links"><a href={profile.linkedin} target="_blank" rel="noopener me">LinkedIn</a><a href={profile.github} target="_blank" rel="noopener me">GitHub</a><a href={profile.company.url} target="_blank" rel="noopener">sinortica.fr</a></p>
+</section>

@@ -1,0 +1,36 @@
+# J6 mockup data (source of truth since 11/12/2026). Media paths are relative to public/.
+title: { fr: "Tanks.io", en: "Tanks.io" }
+summary: { fr: "Jeu de tanks néon en vue du dessus : solo, coop et duel en ligne.", en: "Neon top-down tank game: solo, co-op and online versus." }
+description: { fr: "Bots IA, 8 kits, cartes à choisir entre les manches et mode match à mort. Multijoueur synchronisé par une simulation déterministe à 60 Hz.", en: "AI bots, 8 kits, cards picked between rounds and a deathmatch mode. Multiplayer synced through a deterministic 60 Hz simulation." }
+family: "jeux"
+order: 19
+kind: "game"
+year: 2026
+ongoing: true
+role: { fr: "Conception et développement", en: "Design and development" }
+stack: ["TypeScript", "Babylon.js", "Havok", "WebRTC", "Node.js"]
+links:
+  demo: "https://tanks-play.sinortica.fr"
+image:
+  src: "/media/tanks/card.webp"
+  small: "/media/tanks/card-sm.webp"
+  alt: { fr: "Manche contre des bots", en: "A round against bots" }
+  fit: "cover"
+  bg: "#0b1424"
+loop: "/media/tanks/loop.mp4"
+video: true
+play:
+  kind: "tanks"
+  src: "/demos/tanks/"
+shots:
+  - image: "/media/tanks/full.webp"
+    video: "/media/tanks/video.mp4"
+    poster: "/media/tanks/poster.webp"
+    thumb: "/media/tanks/card.webp"
+    alt: { fr: "Manche contre des bots", en: "A round against bots" }
+  - image: "/media/archive/tanks-io-1.webp"
+    thumb: "/media/archive/tanks-io-1.webp"
+    alt: { fr: "Partie en cours", en: "Match in progress" }
+  - image: "/media/archive/tanks-io.webp"
+    thumb: "/media/archive/tanks-io.webp"
+    alt: { fr: "Menu principal", en: "Main menu" }

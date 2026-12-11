@@ -1,0 +1,40 @@
+# J6 mockup data (source of truth since 11/12/2026). Media paths are relative to public/.
+title: { fr: "Démineur", en: "Minesweeper" }
+summary: { fr: "Mon propre démineur, pour me mettre au défi.", en: "My own Minesweeper, as a challenge." }
+description: { fr: "Un jeu iconique refait en Processing.", en: "An iconic game rebuilt in Processing." }
+family: "jeux"
+order: 33
+kind: "game"
+year: 2020
+role: { fr: "Conception et développement", en: "Design and development" }
+stack: ["Processing", "Java"]
+links:
+  download: "/dl/D%C3%A9mineur%20by%20Adrien%20Syrotnik.zip"
+image:
+  src: "/media/demineur/demineur-best-1280.webp"
+  small: "/media/demineur/demineur-best-640.webp"
+  alt: { fr: "Partie en cours, avec des drapeaux", en: "A game in progress, with flags" }
+  fit: "contain"
+  bg: "#262626"
+loop: "/media/demineur/loop.mp4"
+video: true
+play:
+  kind: "minesweeper"
+  src: "/demos/minesweeper/"
+shots:
+  - image: "/media/demineur/demineur-1.webp"
+    video: "/media/demineur/demineur-1.mp4"
+    poster: "/media/demineur/demineur-1.webp"
+    thumb: "/media/demineur/demineur-1.webp"
+    alt: { fr: "Départ, drapeaux et cases découvertes", en: "Start, flags and revealed cells" }
+    portrait: true
+  - image: "/media/demineur/demineur-2.webp"
+    video: "/media/demineur/demineur-2.mp4"
+    poster: "/media/demineur/demineur-2.webp"
+    thumb: "/media/demineur/demineur-2.webp"
+    alt: { fr: "Une mine : explosion en chaîne et Game Over", en: "A mine: chain explosion and Game Over" }
+    portrait: true
+  - image: "/media/demineur/demineur-best-2048.webp"
+    thumb: "/media/demineur/demineur-best-640.webp"
+    alt: { fr: "Partie en cours, avec des drapeaux", en: "A game in progress, with flags" }
+    portrait: true

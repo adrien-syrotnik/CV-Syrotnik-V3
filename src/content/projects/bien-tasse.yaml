@@ -1,0 +1,29 @@
+# J6 mockup data (source of truth since 11/12/2026). Media paths are relative to public/.
+title: { fr: "Bien Tassé", en: "Bien Tassé" }
+summary: { fr: "Ma boutique de mugs : une blague privée, une scène dessinée par IA, un mug livré.", en: "My mug shop: a private joke, an AI-drawn scene, a delivered mug." }
+description: { fr: "On raconte une blague privée, l'IA compose une scène drôle, on la voit sur le mug avant de payer, puis il est imprimé et livré. En vente depuis novembre 2026.", en: "You tell a private joke, AI composes a funny scene, you preview it on the mug before paying, then it is printed and shipped. On sale since November 2026." }
+family: "soft"
+order: 10
+kind: "product"
+year: 2026
+role: { fr: "Conception et développement", en: "Design and development" }
+stack: ["React", "TanStack", "Hono", "PostgreSQL", "Stripe", "Claude API", "Docker"]
+links:
+  store: "https://bientasse.fr"
+image:
+  src: "/media/bientasse/card.webp"
+  small: "/media/bientasse/card-sm.webp"
+  alt: { fr: "Mug illustré par IA : un chat roi sur un canapé", en: "AI-illustrated mug design: a king cat on a sofa" }
+  fit: "cover"
+  bg: "#0b1424"
+loop: "/media/bientasse/loop.mp4"
+video: true
+shots:
+  - image: "/media/bientasse/full.webp"
+    video: "/media/bientasse/video.mp4"
+    poster: "/media/bientasse/poster.webp"
+    thumb: "/media/bientasse/card.webp"
+    alt: { fr: "Mug illustré par IA : un chat roi sur un canapé", en: "AI-illustrated mug design: a king cat on a sofa" }
+  - image: "/media/archive/bien-tasse.webp"
+    thumb: "/media/archive/bien-tasse.webp"
+    alt: { fr: "Page d'accueil", en: "Home page" }

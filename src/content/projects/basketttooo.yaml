@@ -1,0 +1,47 @@
+# J6 mockup data (source of truth since 11/12/2026). Media paths are relative to public/.
+title: { fr: "Basketttooo", en: "Basketttooo" }
+summary: { fr: "Un mini-jeu de basket : 60 secondes pour marquer.", en: "A basketball mini-game: 60 seconds to score." }
+description: { fr: "Prototype réalisé sous Unity : on vise à la souris, les paniers d'affilée font monter le combo et le panier se met à bouger.", en: "A prototype built in Unity: you aim with the mouse, baskets in a row raise the combo and the hoop starts to move." }
+family: "jeux"
+order: 29
+kind: "game"
+year: 2022
+role: { fr: "Conception et développement", en: "Design and development" }
+stack: ["Unity", "C#"]
+links:
+  play: "/dl/Basketttooo/index.html"
+  repo: "https://github.com/adrien-syrotnik/Basketttooo-Counting-Prototype"
+image:
+  src: "/media/basketttooo/basketttooo-best-1280.webp"
+  small: "/media/basketttooo/basketttooo-best-640.webp"
+  alt: { fr: "Un panier, combo en cours", en: "A basket, combo running" }
+  fit: "cover"
+  bg: "#5a6f96"
+loop: "/media/basketttooo/loop.mp4"
+video: true
+play:
+  kind: "unity"
+  src: "/dl/Basketttooo/index.html"
+  keys: { fr: "Souris : viser, clic : tirer. 60 secondes pour marquer.", en: "Mouse: aim, click: shoot. 60 seconds to score." }
+shots:
+  - image: "/media/basketttooo/basketttooo-1.webp"
+    video: "/media/basketttooo/basketttooo-1.mp4"
+    poster: "/media/basketttooo/basketttooo-1.webp"
+    thumb: "/media/basketttooo/basketttooo-1.webp"
+    alt: { fr: "Premiers paniers, le combo monte", en: "First baskets, the combo goes up" }
+  - image: "/media/basketttooo/basketttooo-2.webp"
+    video: "/media/basketttooo/basketttooo-2.mp4"
+    poster: "/media/basketttooo/basketttooo-2.webp"
+    thumb: "/media/basketttooo/basketttooo-2.webp"
+    alt: { fr: "Combo de 6", en: "A combo of 6" }
+  - image: "/media/basketttooo/basketttooo-3.webp"
+    video: "/media/basketttooo/basketttooo-3.mp4"
+    poster: "/media/basketttooo/basketttooo-3.webp"
+    thumb: "/media/basketttooo/basketttooo-3.webp"
+    alt: { fr: "Fin de partie et score", en: "Game over and score" }
+  - image: "/media/basketttooo/basketttooo-best-2048.webp"
+    thumb: "/media/basketttooo/basketttooo-best-640.webp"
+    alt: { fr: "Un panier, combo en cours", en: "A basket, combo running" }
+  - image: "/media/archive/basketttooo.webp"
+    thumb: "/media/archive/basketttooo.webp"
+    alt: { fr: "Logo du jeu", en: "Game logo" }

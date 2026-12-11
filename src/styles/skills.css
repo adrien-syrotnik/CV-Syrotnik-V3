@@ -1,0 +1,49 @@
+/* Skills: constellation and bar.
+   Ported from the validated J6 mockup (maquettes-v6/J6.html). Global on purpose: the corridor clones
+   its cards into the three.js scene, outside any component scope. */
+/* ---------- Skills: 3D constellation of logos, icon grid as fallback ---------- */
+.sk-bar{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px;margin:-22px 0 18px}
+.sk-bar button{font-size:.86rem;padding:8px 15px;border-radius:999px;border:1px solid var(--line-strong);color:var(--muted);transition:color .2s,border-color .2s,background .2s}
+.sk-bar button:hover{color:var(--fg);border-color:var(--accent)}
+.sk-bar button.on{color:#04201c;background:var(--accent);border-color:var(--accent)}
+html[data-theme="light"] .sk-bar button.on{color:#fff}
+.sk-bar .sk-mode{margin-left:14px;display:none;align-items:center;gap:8px}
+.sk-bar .sk-mode svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+html.sky-ok .sk-bar .sk-mode{display:inline-flex}
+.sky{display:none;position:relative;height:640px;margin-inline:calc((100vw - var(--rail) - 100%) / -2 + 20px);overflow:hidden;touch-action:pan-y;
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent)}
+html.sky-on .sky{display:block}
+.sky canvas{position:absolute;inset:0;width:100%;height:100%}
+.sn{position:absolute;left:50%;top:50%;display:flex;flex-direction:column;align-items:center;gap:7px;width:120px;margin:-23px 0 0 -60px;transform-origin:50% 23px;color:var(--muted);will-change:transform,opacity;transition:color .2s}
+.sn i{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:color-mix(in oklab,var(--card) 88%,transparent);border:1px solid var(--line-strong);color:var(--fg);transition:border-color .25s,box-shadow .25s,color .25s,background .25s}
+.sn svg{width:23px;height:23px;fill:currentColor}
+.sn svg.ln{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sn span{font-size:.72rem;line-height:1.2;text-align:center;white-space:nowrap}
+.sn.main{margin-top:-42px;transform-origin:50% 42px;color:var(--fg)}
+.sn.main i{width:84px;height:84px;border-radius:24px;color:var(--c);border-color:color-mix(in oklab,var(--c) 55%,transparent);background:linear-gradient(145deg,color-mix(in oklab,var(--c) 20%,var(--card)),var(--card));box-shadow:0 0 0 1px color-mix(in oklab,var(--c) 14%,transparent),0 0 38px color-mix(in oklab,var(--c) 30%,transparent),0 18px 40px rgb(2 6 16 / .5)}
+.sn.main svg{width:42px;height:42px}
+.sn.main span{font-size:.92rem;font-weight:600}
+.sn:hover i,.sn.on i,.sn.hl i{color:var(--c);border-color:var(--c);box-shadow:0 0 30px color-mix(in oklab,var(--c) 45%,transparent)}
+.sn:hover,.sn.on,.sn.hl{color:var(--fg)}
+.sky.has-hl .sn:not(.hl):not(.on):not(:hover){opacity:.25 !important}
+html[data-theme="light"] .sn.main i,html[data-theme="light"] .sn:hover i,html[data-theme="light"] .sn.on i,html[data-theme="light"] .sn.hl i{color:color-mix(in oklab,var(--c) 62%,#10233a)}
+.sk-info{min-height:76px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 14px;margin-top:4px;text-align:center;font-size:.95rem;color:var(--muted)}
+html:not(.sky-on) .sk-info{display:none}
+.sk-info b{color:var(--fg);font-weight:600;font-size:1.05rem}
+.sk-info .who{flex-basis:100%;display:flex;justify-content:center;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:.84rem;color:var(--dim)}
+.sk-info .who a{font-size:.82rem;padding:5px 12px;border-radius:999px;border:1px solid var(--line-strong);color:var(--fg);transition:border-color .2s,background .2s}
+.sk-info .who a:hover{border-color:var(--accent);background:var(--accent-15)}
+.sk-grid{display:grid;gap:38px}
+html.sky-on .sk-grid{display:none}
+.sk-mains{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.sk-mains li{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;padding:22px 10px 18px;border-radius:18px;font-size:.98rem;font-weight:600;line-height:1.25;color:var(--fg);border:1px solid color-mix(in oklab,var(--c) 42%,transparent);background:linear-gradient(160deg,color-mix(in oklab,var(--c) 15%,var(--card)),var(--card))}
+.sk-mains svg{width:44px;height:44px;fill:currentColor;color:var(--c)}
+.sk-mains svg.ln,.sk-groups svg.ln{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+html[data-theme="light"] .sk-mains svg{color:color-mix(in oklab,var(--c) 62%,#10233a)}
+.sk-groups{display:grid;grid-template-columns:repeat(3,1fr);gap:26px 40px}
+.sk-groups h3{font-size:.8rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:12px}
+.sk-groups ul{display:flex;flex-wrap:wrap;gap:8px}
+.sk-groups li{display:inline-flex;align-items:center;gap:8px;font-size:.86rem;padding:7px 12px 7px 9px;border-radius:11px;border:1px solid var(--line-strong);background:var(--card);color:var(--muted)}
+.sk-groups svg{width:17px;height:17px;flex:none;fill:currentColor;color:var(--fg)}
+.also{margin-top:40px;text-align:center;color:var(--muted);font-size:.95rem}
+.also b{color:var(--fg);font-weight:500}

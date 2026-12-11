@@ -1,0 +1,47 @@
+# J6 mockup data (source of truth since 11/12/2026). Media paths are relative to public/.
+title: { fr: "Carmino", en: "Carmino" }
+summary: { fr: "Jeu de puzzle réalisé en 60 h lors d'une game jam.", en: "A puzzle game made in 60 hours during a game jam." }
+description: { fr: "Thème « une capacité, un objet (la carte) » : on traverse une ville et on passe des barrages de police avec des cartes volées. Équipe de trois : deux développeurs et un game designer.", en: "Theme \"one ability, one object (the card)\": you cross a city and pass police checkpoints with stolen cards. Team of three: two developers and a game designer." }
+family: "jeux"
+order: 25
+kind: "game"
+year: 2024
+role: { fr: "Développeur, équipe de 3", en: "Developer, team of 3" }
+stack: ["Unity", "C#"]
+links:
+  play: "/dl/Carmino/index.html"
+  itch: "https://deltainstudio.itch.io/carmino"
+image:
+  src: "/media/carmino/carmino-best-1280.webp"
+  small: "/media/carmino/carmino-best-640.webp"
+  alt: { fr: "Un carrefour surveillé par la police", en: "A crossroads watched by the police" }
+  fit: "cover"
+  bg: "#1b1e24"
+loop: "/media/carmino/loop.mp4"
+video: true
+play:
+  kind: "unity"
+  src: "/dl/Carmino/index.html"
+  keys: { fr: "Clic : se déplacer. Zones rouges : la police vous voit.", en: "Click: move. Red zones: the police can see you." }
+shots:
+  - image: "/media/carmino/carmino-1.webp"
+    video: "/media/carmino/carmino-1.mp4"
+    poster: "/media/carmino/carmino-1.webp"
+    thumb: "/media/carmino/carmino-1.webp"
+    alt: { fr: "Vers le premier barrage de police", en: "Towards the first police checkpoint" }
+  - image: "/media/carmino/carmino-2.webp"
+    video: "/media/carmino/carmino-2.mp4"
+    poster: "/media/carmino/carmino-2.webp"
+    thumb: "/media/carmino/carmino-2.webp"
+    alt: { fr: "Barrage passé, zones surveillées", en: "Checkpoint passed, watched zones" }
+  - image: "/media/carmino/carmino-3.webp"
+    video: "/media/carmino/carmino-3.mp4"
+    poster: "/media/carmino/carmino-3.webp"
+    thumb: "/media/carmino/carmino-3.webp"
+    alt: { fr: "La foule et les zones de police", en: "The crowd and the police zones" }
+  - image: "/media/carmino/carmino-best-2048.webp"
+    thumb: "/media/carmino/carmino-best-640.webp"
+    alt: { fr: "Un carrefour surveillé par la police", en: "A crossroads watched by the police" }
+  - image: "/media/archive/carmino.webp"
+    thumb: "/media/archive/carmino.webp"
+    alt: { fr: "Logo du jeu", en: "Game logo" }

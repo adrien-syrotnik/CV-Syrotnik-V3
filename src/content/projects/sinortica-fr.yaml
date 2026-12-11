@@ -1,0 +1,26 @@
+# J6 mockup data (source of truth since 11/12/2026). Media paths are relative to public/.
+title: { fr: "sinortica.fr", en: "sinortica.fr" }
+summary: { fr: "Le site de mon entreprise : offre, prix, références anonymisées, SEO soigné.", en: "My company website: services, pricing, anonymised case studies, careful SEO." }
+description: { fr: "En ligne depuis avril 2026, avec mentions légales et optimisation pour les moteurs de recherche.", en: "Online since April 2026, with legal notice and search engine optimisation." }
+family: "soft"
+order: 14
+kind: "product"
+year: 2026
+role: { fr: "Conception et développement", en: "Design and development" }
+stack: ["Next.js", "React", "Tailwind", "Docker", "Traefik"]
+links:
+  demo: "https://www.sinortica.fr/"
+image:
+  src: "/media/sinortica-fr/card.webp"
+  small: "/media/sinortica-fr/card-sm.webp"
+  alt: { fr: "Écran refait avec des données fictives", en: "Screen rebuilt with placeholder data" }
+  fit: "cover"
+  bg: "#0b1424"
+loop: "/media/sinortica-fr/loop.mp4"
+video: true
+shots:
+  - image: "/media/sinortica-fr/full.webp"
+    video: "/media/sinortica-fr/video.mp4"
+    poster: "/media/sinortica-fr/poster.webp"
+    thumb: "/media/sinortica-fr/card.webp"
+    alt: { fr: "Écran refait avec des données fictives", en: "Screen rebuilt with placeholder data" }

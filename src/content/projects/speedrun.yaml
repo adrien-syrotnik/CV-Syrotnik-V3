@@ -1,0 +1,26 @@
+# J6 mockup data (source of truth since 11/12/2026). Media paths are relative to public/.
+title: { fr: "Speedrun", en: "Speedrun" }
+summary: { fr: "Un site de classement de speedruns et des scripts de chronométrage.", en: "A speedrun leaderboard site and timing scripts." }
+description: { fr: "Pour courir sur mon propre jeu Emergency Exit : site en Express et AngularJS, scripts Cheat Engine pour se chronométrer.", en: "To race on my own game Emergency Exit: an Express and AngularJS site, Cheat Engine scripts to time yourself." }
+family: "autres"
+order: 39
+kind: "personal"
+year: 2022
+role: { fr: "Conception et développement", en: "Design and development" }
+stack: ["Node.js", "Express", "AngularJS", "Cheat Engine"]
+links:
+  video: "https://www.youtube.com/watch?v=TrgG9KnDgK8"
+image:
+  src: "/media/speedrun/speedrun-best-1280.webp"
+  small: "/media/speedrun/speedrun-best-640.webp"
+  alt: { fr: "Écran de fin et chronomètre", en: "End screen and timer" }
+  fit: "cover"
+  bg: "#1a1a1a"
+video: false
+shots:
+  - image: "/media/speedrun/speedrun-best-1280.webp"
+    thumb: "/media/speedrun/speedrun-best-640.webp"
+    alt: { fr: "Écran de fin et chronomètre", en: "End screen and timer" }
+  - image: "/media/speedrun/speedrun-alt-1280.webp"
+    thumb: "/media/speedrun/speedrun-alt-640.webp"
+    alt: { fr: "Une partie en cours, chronomètre lancé", en: "A run in progress, timer running" }

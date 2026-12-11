@@ -1,0 +1,34 @@
+---
+// A wide card of the phone layout: the media in large, swiped sideways inside its family.
+import Badge from './Badge.astro';
+import { kicker, type Project } from '../../lib/projects';
+import { projectUrl } from '../../i18n/routes';
+import type { Locale } from '../../i18n/ui';
+
+interface Props { project: Project; locale: Locale }
+const { project: p, locale } = Astro.props;
+const d = p.data;
+---
+<a class="pc mc" href={projectUrl(p.id, locale)} data-slug={p.id}>
+  <span class={'mc-media' + (d.image.fit === 'contain' ? ' contain' : '')} style={'--bg:' + d.image.bg}>
+    <img
+      src={d.image.small ?? d.image.src}
+      srcset={d.image.small ? d.image.small + ' 640w, ' + d.image.src + ' 1280w' : undefined}
+      sizes={d.image.small ? 'calc(100vw - 70px)' : undefined}
+      alt={d.image.alt[locale]}
+      loading="lazy"
+      draggable="false"
+      width="640"
+      height="400"
+    />
+    {d.loop && <video class="pc-vid" muted loop playsinline preload="none" aria-hidden="true" data-src={d.loop}></video>}
+    <span class="mc-year">{d.year}</span>
+    <Badge project={p} locale={locale} />
+  </span>
+  <span class="mc-body">
+    <span class="pc-kick">{kicker(p, locale)}</span>
+    <span class="mc-title">{d.title[locale]}</span>
+    <span class="mc-sum">{d.summary[locale]}</span>
+    <span class="mc-stack">{d.stack.slice(0, 3).join(' · ')}</span>
+  </span>
+</a>

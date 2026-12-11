@@ -1,0 +1,39 @@
+# J6 mockup data (source of truth since 11/12/2026). Media paths are relative to public/.
+title: { fr: "Poteries en réalité virtuelle", en: "Pottery in virtual reality" }
+summary: { fr: "Application VR pour un musée : manipuler des poteries anciennes scannées.", en: "VR application for a museum: handle scanned ancient pottery." }
+description: { fr: "Réalisée pendant mon stage à l'Université technique de Cluj-Napoca : scans 3D de vraies poteries, décor modélisé sous Blender, narrateur et traduction.", en: "Made during my internship at the Technical University of Cluj-Napoca: 3D scans of real pottery, set modelled in Blender, narrator and translation." }
+family: "autres"
+order: 37
+kind: "xr"
+year: 2023
+role: { fr: "Stagiaire développeur VR", en: "VR developer intern" }
+stack: ["Unity", "C#", "Blender", "XR"]
+links:
+  video: "https://www.youtube.com/watch?v=7EnldaDAZIc"
+image:
+  src: "/media/yt-vr-pots/vr-pots-best-1280.webp"
+  small: "/media/yt-vr-pots/vr-pots-best-1280-sm.webp"
+  alt: { fr: "Un vase sur son support", en: "A vase on its stand" }
+  fit: "contain"
+  bg: "#ffffff"
+loop: "/media/yt-vr-pots/loop.mp4"
+video: true
+shots:
+  - image: "/media/yt-vr-pots/vr-pots-1.webp"
+    video: "/media/yt-vr-pots/vr-pots-1.mp4"
+    poster: "/media/yt-vr-pots/vr-pots-1.webp"
+    thumb: "/media/yt-vr-pots/vr-pots-1.webp"
+    alt: { fr: "Un vase sur son support", en: "A vase on its stand" }
+  - image: "/media/yt-vr-pots/vr-pots-2.webp"
+    video: "/media/yt-vr-pots/vr-pots-2.mp4"
+    poster: "/media/yt-vr-pots/vr-pots-2.webp"
+    thumb: "/media/yt-vr-pots/vr-pots-2.webp"
+    alt: { fr: "La fiche d'information d'un vase", en: "The information card of a vase" }
+  - image: "/media/yt-vr-pots/vr-pots-3.webp"
+    video: "/media/yt-vr-pots/vr-pots-3.mp4"
+    poster: "/media/yt-vr-pots/vr-pots-3.webp"
+    thumb: "/media/yt-vr-pots/vr-pots-3.webp"
+    alt: { fr: "Le four de cuisson", en: "The kiln" }
+  - image: "/media/archive/vr-pots.webp"
+    thumb: "/media/archive/vr-pots.webp"
+    alt: { fr: "Visuel de l'application", en: "Application visual" }

@@ -1,0 +1,45 @@
+/* Skills grid.
+   Ported from the validated J6 mockup (maquettes-v6/J6.html). Global on purpose: the corridor clones
+   its cards into the three.js scene, outside any component scope. */
+/* ---------- J2: skills grid (from maquette I) ---------- */
+.ic{width:1em;height:1em;flex:none;display:inline-block;vertical-align:middle}
+.ic.lu{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ic.si{fill:currentColor}
+.sk-grid{display:block}
+html:not(.sky-on) .sk-bar [data-g]{display:none}
+.sk-main{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;perspective:1400px}
+.sk{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:158px;padding:18px 18px 16px;border-radius:18px;background:var(--card);border:1px solid var(--line-strong);overflow:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1),border-color .25s,box-shadow .25s}
+.sk.w2{grid-column:span 2}
+.sk::before{content:"";position:absolute;right:-30px;top:-30px;width:150px;height:150px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in oklab,var(--c,var(--accent)) 26%,transparent),transparent);pointer-events:none}
+.sk:hover{transform:translateY(-4px) rotateX(7deg) rotateY(-5deg);border-color:var(--c,var(--accent));box-shadow:0 20px 44px rgb(2 6 16 / .4)}
+.sk-ic{position:absolute;left:18px;top:18px;display:flex;gap:10px}
+.sk{min-height:0;padding-top:84px}
+.sk-ic span{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:oklch(0.14 0.035 250);border:1px solid oklch(1 0 0 / .1);color:var(--c,#e8edf3)}
+.sk-ic .ic{width:28px;height:28px}
+.sk b{font-size:1.1rem;font-weight:600;letter-spacing:-.02em;line-height:1.2}
+.sk small{font-size:.8rem;color:var(--muted);line-height:1.4;margin-top:4px}
+.sk-more{margin-top:34px;display:grid;gap:14px}
+.sk-row{display:grid;grid-template-columns:132px 1fr;gap:18px;align-items:start}
+.sk-row h3{font-size:.84rem;font-weight:500;color:var(--dim);letter-spacing:.02em;padding-top:9px;display:flex;align-items:center;gap:10px}
+.sk-row h3::after{content:"";flex:1;height:1px;background:var(--line-strong)}
+.sk-row ul{display:flex;flex-wrap:wrap;gap:9px}
+.sk-row li{display:inline-flex;align-items:center;gap:9px;height:38px;padding:0 14px 0 7px;border-radius:11px;background:var(--card);border:1px solid var(--line);font-size:.88rem;color:var(--muted);transition:border-color .2s,color .2s,transform .2s}
+.sk-row li:hover{border-color:var(--c,var(--accent));color:var(--fg);transform:translateY(-2px)}
+.sk-row li span{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;background:oklch(0.14 0.035 250);color:var(--c,#e8edf3)}
+.sk-row li .ic{width:15px;height:15px}
+@media (max-width:1250px){.sk-main{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:900px){
+  .sk-main{grid-template-columns:1fr 1fr;gap:10px}
+  .sk{min-height:132px;padding:14px 14px 13px;border-radius:15px}
+  .sk-ic{left:14px;top:14px;gap:7px}
+  .sk{padding-top:68px}
+  .sk-ic span{width:42px;height:42px;border-radius:12px}
+  .sk-ic .ic{width:23px;height:23px}
+  .sk b{font-size:.98rem}
+  .sk small{font-size:.74rem}
+  .sk-row{grid-template-columns:1fr;gap:8px}
+  .sk-row h3{padding-top:6px}
+  .sk-row ul{gap:7px}
+  .sk-row li{height:34px;font-size:.82rem;padding:0 11px 0 5px}
+  .cover.big .ic{width:54px;height:54px}
+}

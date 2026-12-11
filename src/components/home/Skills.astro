@@ -1,0 +1,66 @@
+---
+// Skills: a 3D constellation of logos on the desktop (script: sky.ts), the grid everywhere else.
+import { SKILL_GROUPS, SKILL_TILES, SKILL_ROWS, SKY_NODES, SKY_EDGES } from '../../data/skills';
+import { iconSvg } from '../../data/icons';
+import { UI } from '../../lib/ui-icons';
+import type { Project } from '../../lib/projects';
+import { projectUrl } from '../../i18n/routes';
+import type { Locale } from '../../i18n/ui';
+import { useT, tr } from '../../i18n/utils';
+import type { SkyData } from '../../scripts/types';
+
+interface Props { locale: Locale; projects: Project[] }
+const { locale, projects } = Astro.props;
+const t = useT(locale);
+const groupLabel = (id: string) => SKILL_GROUPS.find((g) => g.id === id)?.label[locale] ?? '';
+
+const sky: SkyData = {
+  nodes: SKY_NODES.map((n) => {
+    const re = n.match ? new RegExp(n.match) : null;
+    const used = re ? projects.filter((p) => re.test(p.data.stack.join(' | '))) : [];
+    return {
+      g: n.group, main: n.main, x: n.x, y: n.y, z: n.z,
+      label: n.label[locale], group: groupLabel(n.group), note: n.note?.[locale] ?? null,
+      projects: used.map((p) => ({ slug: p.id, title: p.data.title[locale], url: projectUrl(p.id, locale) })),
+    };
+  }),
+  edges: SKY_EDGES,
+  groups: SKILL_GROUPS.map((g) => ({ id: g.id, label: g.label[locale], members: SKY_NODES.filter((n) => n.group === g.id).map((n) => n.label[locale]) })),
+  labels: { usedIn: t('usedIn'), project: t('project'), projects: t('projects'), grid: UI.grid + t('view.grid'), sky: UI.sparkles + t('view.sky') },
+};
+---
+<section class="sec wrap" id="competences">
+  <h2 class="sec-title">{t('section.skills')}</h2>
+  <div class="sk-bar" id="sk-bar">
+    <button type="button" data-g="all">{t('all')}</button>
+    {SKILL_GROUPS.map((g) => <button type="button" data-g={g.id}>{g.label[locale]}</button>)}
+    <button type="button" class="sk-mode" id="sk-mode" set:html={UI.sparkles + t('view.sky')} />
+  </div>
+  <div class="sky" id="sky">
+    <canvas id="sky-lines" aria-hidden="true"></canvas>
+    {SKY_NODES.map((n, i) => (
+      <button type="button" class={'sn' + (n.main ? ' main' : '')} style={'--c:' + n.color} data-i={i}><i set:html={iconSvg(n.icon)} /><span>{n.label[locale]}</span></button>
+    ))}
+  </div>
+  <div class="sk-info" id="sk-info" aria-live="polite"></div>
+  <div class="sk-grid" id="sk-grid">
+    <div class="sk-main">
+      {SKILL_TILES.map((s) => (
+        <div class={'sk' + (s.wide ? ' w2' : '')} style={'--c:' + s.color}>
+          <div class="sk-ic">{s.icons.map((i) => <span style={'color:' + (i.color ?? '#e8edf3')} set:html={iconSvg(i.name, 'ic')} />)}</div>
+          <b>{tr(s.name, locale)}</b><small>{tr(s.sub, locale)}</small>
+        </div>
+      ))}
+    </div>
+    <div class="sk-more">
+      {SKILL_ROWS.map((r) => (
+        <div class="sk-row">
+          <h3>{tr(r.title, locale)}</h3>
+          <ul>{r.items.map((x) => <li style={x.color ? '--c:' + x.color : undefined}><span set:html={iconSvg(x.icon, 'ic')} />{tr(x.label, locale)}</li>)}</ul>
+        </div>
+      ))}
+    </div>
+  </div>
+  <p class="also" set:html={t('languages')} />
+  <script type="application/json" id="sky-data" set:html={JSON.stringify(sky)} />
+</section>

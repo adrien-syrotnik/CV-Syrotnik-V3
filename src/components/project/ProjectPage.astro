@@ -1,0 +1,130 @@
+---
+// Content of a project page: the bar (back, address, previous/next) and the article.
+// The same markup is the real page (/projets/<slug>/) and, fetched by the home page, its full-screen overlay.
+import Chips from '../Chips.astro';
+import { UI } from '../../lib/ui-icons';
+import { FAMILIES, familyIndex, inFamily, kicker, whenLabel, type Project } from '../../lib/projects';
+import { esc, footHtml, initialState, stageBg, stageClass, stageHtml, tabsOf, type MediaData } from '../../lib/project-media';
+import { homeUrl, projectUrl } from '../../i18n/routes';
+import type { Locale } from '../../i18n/ui';
+import { useT } from '../../i18n/utils';
+
+interface Props { project: Project; all: Project[]; locale: Locale }
+const { project: p, all, locale } = Astro.props;
+const t = useT(locale);
+const d = p.data;
+const fi = familyIndex(p);
+const F = FAMILIES[fi];
+const fam = inFamily(all, d.family);
+const k = fam.findIndex((q) => q.id === p.id);
+const at = (n: number) => fam[(k + n + fam.length) % fam.length];
+const path = projectUrl(p.id, locale);
+
+const media: MediaData = {
+  title: d.title[locale],
+  fit: d.image.fit,
+  bg: d.image.bg,
+  fake: d.placeholderData,
+  hasVideo: d.video,
+  lang: locale,
+  play: d.play && {
+    kind: d.play.kind,
+    src: d.play.src,
+    keysHtml: d.play.keys ? esc(d.play.keys[locale]) : t(d.play.kind === 'minesweeper' ? 'keys.minesweeper' : 'keys.tanks'),
+  },
+  shots: d.shots.map((s) => ({ img: s.image, vid: s.video, poster: s.poster, th: s.thumb, alt: s.alt[locale], portrait: s.portrait })),
+  labels: { prev: t('prev'), next: t('next'), clickPlay: t('clickPlay'), full: t('full'), stop: t('stop'), fake: t('fake') },
+};
+const tabs = tabsOf(media);
+const st = initialState(media);
+
+// one button per way to see the project, in this order
+const LINKS = [
+  ['play', UI.pad, 'link.play'],
+  ['download', UI.download, 'link.download'],
+  ['demo', UI.globe, 'link.demo'],
+  ['store', UI.store, 'link.store'],
+  ['itch', UI.pad, 'link.itch'],
+  ['video', UI.video, 'link.video'],
+  ['repo', UI.code, 'link.repo'],
+] as const;
+const links = LINKS.filter(([key]) => d.links[key]).map(([key, icon, label]) => ({ key, icon, label: t(label), url: d.links[key] as string }));
+const same = Array.from({ length: Math.min(3, fam.length - 1) }, (_, i) => at(i + 1));
+---
+<div class="pg-bar">
+  <a class="pg-back" href={homeUrl[locale] + '#zone-' + (fi + 1)} data-close><Fragment set:html={UI.arrowLeft} /><span>{t('backLong')}</span></a>
+  <span class="pg-url"><Fragment set:html={UI.lock} /><span><span class="host">cv.adrien-syrotnik.fr</span><b>{path}</b></span></span>
+  <div class="pg-nav">
+    <span>{k + 1} / {fam.length}</span>
+    <a class="ib" href={projectUrl(at(-1).id, locale)} data-step="-1" aria-label={t('prev')}><Fragment set:html={UI.chevronLeft} /></a>
+    <a class="ib" href={projectUrl(at(1).id, locale)} data-step="1" aria-label={t('next')}><Fragment set:html={UI.chevronRight} /></a>
+  </div>
+</div>
+<article class="pg" data-slug={p.id}>
+  <div class="pg-top">
+    <div class="media">
+      {tabs.length > 1 && (
+        <div class="m-tabs" role="tablist">
+          {tabs.map((tab) => (
+            <button type="button" role="tab" data-tab={tab} class={tab === st.tab ? 'on' : undefined} aria-selected={tab === st.tab ? 'true' : 'false'}>
+              <Fragment set:html={tab === 'play' ? UI.pad + t('play') : d.video ? UI.video + t('video') : UI.image + t('images')} />
+            </button>
+          ))}
+        </div>
+      )}
+      <div class={stageClass(media, st)} style={stageBg(media, st) ? 'background:' + stageBg(media, st) : undefined} set:html={stageHtml(media, st)} />
+      <div class="m-foot" set:html={footHtml(media, st)} />
+      <script type="application/json" class="m-data" set:html={JSON.stringify(media)} />
+    </div>
+    <div class="pg-info">
+      <span class="pg-kick"><i>{F.n}</i>{F.title[locale]}</span>
+      <h1>{d.title[locale]}</h1>
+      <p class="lead">{d.summary[locale]}</p>
+      <dl class="facts">
+        <dt>{t('year')}</dt><dd>{whenLabel(p, locale)}</dd>
+        {d.kind === 'client' && d.client && <><dt>{t('kind.client')}</dt><dd>{d.client[locale]}</dd></>}
+        <dt>{t('role')}</dt><dd>{d.role[locale]}</dd>
+      </dl>
+      <Chips stack={d.stack} />
+      {(d.play || links.length > 0) && (
+        <div class="pg-links" aria-label={t('links')}>
+          {d.play && <button class="bt main" type="button" data-tab="play" data-go><Fragment set:html={UI.pad} />{t('playHere')}</button>}
+          {links.map((l, i) => (
+            <a
+              class={'bt' + (!d.play && i === 0 ? ' main' : '')}
+              href={l.url}
+              download={l.key === 'download' ? '' : undefined}
+              target="_blank"
+              rel="noopener"
+              data-link={l.key}
+            ><Fragment set:html={l.icon} />{l.label}<Fragment set:html={l.key === 'download' ? '' : UI.out} /></a>
+          ))}
+        </div>
+      )}
+    </div>
+  </div>
+  <div class="pg-body">
+    <div>
+      <h2>{t('about')}</h2>
+      <p>{d.description[locale]}</p>
+      {d.versions.length > 0 && (
+        <div class="versions">
+          {d.versions.map((v) => (
+            <div class="ver"><img src={v.image} alt={v.alt[locale]} loading="lazy" /><div><b>{v.name}</b><em>{v.period}</em><p>{v.note[locale]}</p><small>{v.stack.join(' · ')}</small></div></div>
+          ))}
+        </div>
+      )}
+    </div>
+    <aside>
+      <h2>{t('same')}</h2>
+      <div class="same">
+        {same.map((q) => (
+          <a class="mini" href={projectUrl(q.id, locale)} data-open={q.id}>
+            <span class="im" style={'--bg:' + q.data.image.bg}><img src={q.data.image.small ?? q.data.image.src} alt="" loading="lazy" /></span>
+            <span><b>{q.data.title[locale]}</b><small>{kicker(q, locale)} · {q.data.year}</small></span>
+          </a>
+        ))}
+      </div>
+    </aside>
+  </div>
+</article>

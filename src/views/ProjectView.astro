@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectPage from '../components/project/ProjectPage.astro';
+import type { Project } from '../lib/projects';
+import type { Locale } from '../i18n/ui';
+import { projectUrl } from '../i18n/routes';
+
+interface Props { project: Project; all: Project[]; locale: Locale }
+const { project, all, locale } = Astro.props;
+const d = project.data;
+---
+<Base
+  locale={locale}
+  title={d.title[locale] + ' | Adrien Syrotnik'}
+  description={d.summary[locale]}
+  alternates={{ fr: projectUrl(project.id, 'fr'), en: projectUrl(project.id, 'en') }}
+  ogImage={'/og/' + project.id + '.jpg'}
+  htmlClass="pg-open"
+  skipTo="page-in"
+  footer={false}
+>
+  <main class={'page solo open lt fam-' + d.family} id="page">
+    <div class="page-in" id="page-in"><ProjectPage project={project} all={all} locale={locale} /></div>
+  </main>
+</Base>
+<script>
+  import '../scripts/project-solo';
+</script>

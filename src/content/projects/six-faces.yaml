@@ -1,0 +1,26 @@
+# J6 mockup data (source of truth since 11/12/2026). Media paths are relative to public/.
+title: { fr: "Six Faces", en: "Six Faces" }
+summary: { fr: "Un puzzle d'images en 3D : six indices sur les faces d'un cube.", en: "A 3D image puzzle: six clues on the faces of a cube." }
+description: { fr: "Un jeu web : on fait tourner le cube, on trouve les six indices, puis le cube se déplie en croix.", en: "A web game: you turn the cube, find the six clues, then the cube unfolds into a cross." }
+family: "jeux"
+order: 23
+kind: "game"
+year: 2026
+role: { fr: "Conception et développement", en: "Design and development" }
+stack: ["Next.js", "Three.js"]
+links:
+  demo: "https://find-image.sinortica.fr"
+image:
+  src: "/media/six-faces/card.webp"
+  small: "/media/six-faces/card-sm.webp"
+  alt: { fr: "Le cube déplié en croix", en: "The cube unfolded into a cross" }
+  fit: "cover"
+  bg: "#0b1424"
+loop: "/media/six-faces/loop.mp4"
+video: true
+shots:
+  - image: "/media/six-faces/full.webp"
+    video: "/media/six-faces/video.mp4"
+    poster: "/media/six-faces/poster.webp"
+    thumb: "/media/six-faces/card.webp"
+    alt: { fr: "Le cube déplié en croix", en: "The cube unfolded into a cross" }

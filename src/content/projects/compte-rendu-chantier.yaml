@@ -1,0 +1,26 @@
+# J6 mockup data (source of truth since 11/12/2026). Media paths are relative to public/.
+title: { fr: "Compte rendu de chantier par IA", en: "AI site meeting minutes" }
+summary: { fr: "Lit les documents du chantier et prépare le compte rendu, à relire avant envoi.", en: "Reads site documents and drafts the meeting minutes, to review before sending." }
+description: { fr: "L'outil lit les PDF et Word d'un chantier et rédige un compte rendu de réunion. Un plafond de dépense mensuel borne le coût de l'IA.", en: "The tool reads a site's PDF and Word documents and drafts the meeting minutes. A monthly spending cap bounds the AI cost." }
+family: "clients"
+order: 4
+kind: "client"
+year: 2026
+client: { fr: "Entreprise du BTP", en: "Construction company" }
+role: { fr: "Conception et développement", en: "Design and development" }
+stack: ["Node.js", "TypeScript", "Claude API", "Docker"]
+image:
+  src: "/media/crchantier/card.webp"
+  small: "/media/crchantier/card-sm.webp"
+  alt: { fr: "Écran refait avec des données fictives", en: "Screen rebuilt with placeholder data" }
+  fit: "cover"
+  bg: "#0b1424"
+loop: "/media/crchantier/loop.mp4"
+placeholderData: true
+video: true
+shots:
+  - image: "/media/crchantier/full.webp"
+    video: "/media/crchantier/video.mp4"
+    poster: "/media/crchantier/poster.webp"
+    thumb: "/media/crchantier/card.webp"
+    alt: { fr: "Écran refait avec des données fictives", en: "Screen rebuilt with placeholder data" }
