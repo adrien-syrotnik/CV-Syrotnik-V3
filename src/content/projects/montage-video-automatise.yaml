@@ -8,6 +8,8 @@ kind: "personal"
 year: 2026
 role: { fr: "Conception et développement", en: "Design and development" }
 stack: ["HTML", "Chrome render", "FFmpeg", "API"]
+links:
+  video: "https://www.youtube.com/watch?v=Kd7W7Wn84Ak"
 image:
   src: "/media/montage-video-automatise/montage-video-automatise-1280.webp"
   small: "/media/montage-video-automatise/montage-video-automatise-640.webp"
